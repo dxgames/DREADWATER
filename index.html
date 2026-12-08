@@ -24,15 +24,17 @@ canvas{display:block;background:#3498db;image-rendering:pixelated}
 .map-options{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px}
 .map-options h2{margin:0 0 5px;font-size:22px}
 .map-options .btn-ui{margin-top:0;width:230px}
-#main-menu{padding:12px 0;box-sizing:border-box}
+#main-menu,#settings-menu{padding:12px 0;box-sizing:border-box}
+#settings-menu h2{flex-shrink:0}
 .game-title-img{width:85%;max-width:550px;max-height:28vh;object-fit:contain;height:auto;margin-bottom:12px;flex-shrink:0;animation:floatTitle 3s ease-in-out infinite;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5))}
 #title-txt{display:none;color:#f1c40f;font-size:44px;text-shadow:3px 3px 0 #000;margin:0 0 12px;flex-shrink:0;animation:floatTitle 3s ease-in-out infinite}
 @keyframes floatTitle{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.main-menu-options{display:flex;flex-direction:column;align-items:center;width:100%;max-width:340px;flex:0 1 auto;min-height:0;max-height:58vh;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 0 14px;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#f1c40f rgba(0,0,0,.35)}
-.main-menu-options::-webkit-scrollbar{width:6px}
-.main-menu-options::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:4px}
-.main-menu-options::-webkit-scrollbar-thumb{background:#f1c40f;border-radius:4px}
-.main-menu-options .menu-btn{flex-shrink:0}
+.main-menu-options,.settings-menu-options{display:flex;flex-direction:column;align-items:center;width:100%;max-width:340px;flex:0 1 auto;min-height:0;max-height:58vh;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 0 14px;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#f1c40f rgba(0,0,0,.35)}
+.settings-menu-options{max-height:74vh}
+.main-menu-options::-webkit-scrollbar,.settings-menu-options::-webkit-scrollbar{width:6px}
+.main-menu-options::-webkit-scrollbar-track,.settings-menu-options::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:4px}
+.main-menu-options::-webkit-scrollbar-thumb,.settings-menu-options::-webkit-scrollbar-thumb{background:#f1c40f;border-radius:4px}
+.main-menu-options .menu-btn,.settings-menu-options .menu-btn,.settings-menu-options #dev-tools{flex-shrink:0}
 .menu-btn{background:#2c3e50;color:#f1c40f;border:2px solid #f1c40f;padding:15px 40px;font-size:20px;margin:10px;cursor:pointer;font-family:'Courier New',monospace;font-weight:bold;width:250px;box-shadow:0 4px 0 #000;text-transform:uppercase}
 .menu-btn:active{transform:translateY(4px);box-shadow:none}
 #dev-tools{width:min(86vw,330px);margin:8px 0 4px;text-align:center;color:#bdc3c7;font-size:13px}
@@ -260,18 +262,19 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
 
 <div id="settings-menu" class="ui-layer">
     <h2 style="font-size:30px">AJUSTES</h2>
-    <button class="menu-btn" id="btn-music" onclick="toggleSetting('music')">MÚSICA: ON</button>
-    <button class="menu-btn" id="btn-ambient" onclick="toggleSetting('ambient')">AMBIENTE: ON</button>
-    <button class="menu-btn" id="btn-sound" onclick="toggleSetting('sound')">SONIDO: ON</button>
-    <button class="menu-btn" id="btn-vibrate" onclick="toggleSetting('vibrate')">VIBRACIÓN: ON</button>
-    <div id="dev-tools">
-        <div style="color:#bb8fce;font-weight:bold;margin-bottom:6px">MODO DESARROLLADOR</div>
-        <input id="dev-code" type="text" maxlength="24" placeholder="INTRODUCIR CÓDIGO" autocomplete="off" autocapitalize="characters">
-        <button id="dev-activate" onclick="activateDeveloperMode()">ACTIVAR</button>
-        <div id="dev-status"></div>
+    <div class="settings-menu-options">
+        <button class="menu-btn" id="btn-music" onclick="toggleSetting('music')">MÚSICA: ON</button>
+        <button class="menu-btn" id="btn-ambient" onclick="toggleSetting('ambient')">AMBIENTE: ON</button>
+        <button class="menu-btn" id="btn-sound" onclick="toggleSetting('sound')">SONIDO: ON</button>
+        <div id="dev-tools">
+            <div style="color:#bb8fce;font-weight:bold;margin-bottom:6px">MODO DESARROLLADOR</div>
+            <input id="dev-code" type="text" maxlength="24" placeholder="INTRODUCIR CÓDIGO" autocomplete="off" autocapitalize="characters">
+            <button id="dev-activate" onclick="activateDeveloperMode()">ACTIVAR</button>
+            <div id="dev-status"></div>
+        </div>
+        <button class="menu-btn" id="btn-reset" style="border-color:#e74c3c;color:#e74c3c" onclick="resetSave()">🗑️ BORRAR PARTIDA</button>
+        <button class="menu-btn" onclick="showMain()">VOLVER</button>
     </div>
-    <button class="menu-btn" id="btn-reset" style="border-color:#e74c3c;color:#e74c3c" onclick="resetSave()">🗑️ BORRAR PARTIDA</button>
-    <button class="menu-btn" onclick="showMain()">VOLVER</button>
 </div>
 
 <div id="about-menu" class="ui-layer">
@@ -745,7 +748,7 @@ let ultratumba = false, ultratumbaTimer = 0; // evento noche de ultratumba
 let activeMission = null, offeredMissions = [];
 // Tormentas (beta 0.6.0): abarca todo el mapa con 3 zonas (ojo gris oscuro, fuerte gris claro, lejos gris más claro)
 let storm = null, stormTimer = 9000 + Math.floor(Math.random() * 6000); // primera tormenta en 150-250 s
-const settings = { vibrate: true, music: true, ambient: true, sound: true };
+const settings = { music: true, ambient: true, sound: true };
 let mapCam = { x: 0, y: 0, zoom: 1 };
 let mapDrag = { active: false, startX: 0, startY: 0, lastX: 0, lastY: 0, dist: 0, tapX: 0, tapY: 0, tapT: 0, lastTapAt: 0, mouse: null };
 
@@ -1163,7 +1166,7 @@ function showHints() {
     ["⚓ Toca el ancla para zarpar", "🛌 Descansa en un puerto para guardar", "⏸️ Toca el minimapa para pausar y ver el mapa"]
         .forEach((t, i) => setTimeout(() => showMsg(t, "#ecf0f1"), 3400 * (i + 1)));
 }
-function showSettings() { hideAllMenus(); ui.settingsMenu.classList.add('visible'); }
+function showSettings() { hideAllMenus(); ui.settingsMenu.classList.add('visible'); const opts = document.querySelector('.settings-menu-options'); if (opts) opts.scrollTop = 0; }
 function activateDeveloperMode() {
     const input = $('dev-code'), status = $('dev-status');
     if ((input.value || '').trim().toUpperCase() !== 'CHILITO') {
@@ -1185,10 +1188,9 @@ function showMain() { hideAllMenus(); ui.mainMenu.classList.add('visible'); cons
 function hideAllMenus() { [ui.mainMenu, ui.settingsMenu, ui.aboutMenu, ui.howtoMenu, ui.mapScreen].forEach(e => e.classList.remove('visible')); }
 function toggleSetting(k) {
     settings[k] = !settings[k]; initAudio();
-    const label = { music: 'MÚSICA', ambient: 'AMBIENTE', sound: 'SONIDO', vibrate: 'VIBRACIÓN' }[k];
+    const label = { music: 'MÚSICA', ambient: 'AMBIENTE', sound: 'SONIDO' }[k];
     $('btn-' + k).innerText = `${label}: ${settings[k] ? 'ON' : 'OFF'}`;
     if (k === 'music' || k === 'ambient') updateAudioSettings();
-    if (k === 'vibrate') vibrate(50);
     if (k === 'sound') sfx('coin');
 }
 // Borrar partida: dos toques para confirmar; borra el guardado y las pistas, y recarga
@@ -1202,7 +1204,7 @@ function resetSave() {
     try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(HINT_KEY); } catch (e) {}
     location.reload();
 }
-function vibrate(ms) { if (settings.vibrate && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
+function vibrate(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
 function closeDialog() { $('dialog-modal').style.display = 'none'; $('btn-dialog-accept').style.display = 'none'; pendingRumor = null; }
 
 // === PANTALLA COMPLETA Y HORIZONTAL ===
