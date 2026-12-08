@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta property="og:title" content="🏴‍☠️DREADWATER🏴‍☠️- beta 0.6.0">
+<meta property="og:title" content="🏴‍☠️DREADWATER🏴‍☠️- beta 0.7.0">
 <meta property="og:description" content="Navega aguas traicioneras, caza tesoros ocultos y enfréntate al legendario Barco Fantasma. En DREADWATER, el océano es tu tumba o tu gloria. ¿Te atreves a zarpar?">
 <meta property="og:image" content="https://raw.githubusercontent.com/dxgames/DREADWATER/main/images/UI/previsualizacion.jpg">
 <meta property="og:image:width" content="1200">
@@ -12,7 +12,7 @@
 <meta name="twitter:image" content="https://raw.githubusercontent.com/dxgames/DREADWATER/main/images/UI/previsualizacion.jpg">
 <link rel="icon" href="images/UI/Icono.png" type="image/png">
 <link rel="apple-touch-icon" href="images/UI/Icono.png">
-<title>DREADWATER beta 0.6.0 - DX GAMES</title>
+<title>DREADWATER beta 0.7.0 - DX GAMES</title>
 <style>
 body{margin:0;overflow:hidden;background:#2c3e50;touch-action:none;font-family:'Courier New',monospace;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas{display:block;background:#3498db;image-rendering:pixelated}
@@ -24,11 +24,21 @@ canvas{display:block;background:#3498db;image-rendering:pixelated}
 .map-options{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px}
 .map-options h2{margin:0 0 5px;font-size:22px}
 .map-options .btn-ui{margin-top:0;width:230px}
-.game-title-img{width:85%;max-width:550px;height:auto;margin-bottom:20px;animation:floatTitle 3s ease-in-out infinite;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5))}
-#title-txt{display:none;color:#f1c40f;font-size:44px;text-shadow:3px 3px 0 #000;margin:0 0 20px;animation:floatTitle 3s ease-in-out infinite}
+#main-menu{padding:12px 0;box-sizing:border-box}
+.game-title-img{width:85%;max-width:550px;max-height:28vh;object-fit:contain;height:auto;margin-bottom:12px;flex-shrink:0;animation:floatTitle 3s ease-in-out infinite;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5))}
+#title-txt{display:none;color:#f1c40f;font-size:44px;text-shadow:3px 3px 0 #000;margin:0 0 12px;flex-shrink:0;animation:floatTitle 3s ease-in-out infinite}
 @keyframes floatTitle{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.main-menu-options{display:flex;flex-direction:column;align-items:center;width:100%;max-width:340px;flex:0 1 auto;min-height:0;max-height:58vh;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 0 14px;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#f1c40f rgba(0,0,0,.35)}
+.main-menu-options::-webkit-scrollbar{width:6px}
+.main-menu-options::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:4px}
+.main-menu-options::-webkit-scrollbar-thumb{background:#f1c40f;border-radius:4px}
+.main-menu-options .menu-btn{flex-shrink:0}
 .menu-btn{background:#2c3e50;color:#f1c40f;border:2px solid #f1c40f;padding:15px 40px;font-size:20px;margin:10px;cursor:pointer;font-family:'Courier New',monospace;font-weight:bold;width:250px;box-shadow:0 4px 0 #000;text-transform:uppercase}
 .menu-btn:active{transform:translateY(4px);box-shadow:none}
+#dev-tools{width:min(86vw,330px);margin:8px 0 4px;text-align:center;color:#bdc3c7;font-size:13px}
+#dev-code{width:100%;box-sizing:border-box;padding:11px;background:#17232f;color:#fff;border:2px solid #7f8c8d;border-radius:5px;font: bold 16px 'Courier New',monospace;text-align:center;text-transform:uppercase}
+#dev-activate{width:100%;margin:8px 0 0;padding:10px;background:#6c3483;color:#fff;border:2px solid #bb8fce;font:bold 15px 'Courier New',monospace}
+#dev-status{min-height:18px;margin-top:6px;color:#f1c40f;font-weight:bold}
 .btn-play{background:#27ae60;border-color:#2ecc71;color:#fff;transform:scale(1.1);margin-bottom:20px}
 .about-text{color:#fff;text-align:center;font-size:18px;line-height:1.6;margin-bottom:20px;text-shadow:2px 2px 0 #000}
 .highlight{color:#f1c40f;font-weight:bold}
@@ -40,12 +50,20 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
 .fire-controls{display:none;flex-direction:column;align-items:center;gap:5px;pointer-events:auto}
 .btn{width:65px;height:65px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.6);border-radius:50%;color:#fff;font-size:28px;display:flex;justify-content:center;align-items:center;touch-action:none;transition:transform .1s}
 .btn:active{background:rgba(255,255,255,.3);transform:scale(.95)}
-.btn-fire{width:60px;height:50px;border-radius:12px;background:rgba(192,57,43,.9);border-color:#e74c3c;font-size:20px}
+.btn-fire{width:64px;height:64px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.65);border-radius:50%;color:#fff;font-size:20px;overflow:hidden;padding:6px;box-sizing:border-box}
+.ui-ctrl-ico{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;display:block}
+.ui-ctrl-ico.rot-r{transform:rotate(180deg)}
+.ui-ctrl-ico.fire-l{transform:scaleX(-1)}
+.ui-ctrl-ico.fire-f{transform:none}
+.ui-ctrl-ico.fire-b{transform:rotate(180deg)}
 .btn-fire.reloading{opacity:.4;filter:grayscale(.7)}
 #btn-anchor{background:rgba(41,128,185,.6)}
 #btn-anchor.sailing{background:rgba(46,204,113,.6);border-color:#2ecc71}
 #btn-steal-cargo{display:none;background:rgba(192,57,43,.92);color:#f1c40f;border:2px solid #f1c40f;border-radius:8px;padding:7px 11px;font-family:'Courier New',monospace;font-weight:bold;font-size:12px;box-shadow:0 3px 0 #000;text-transform:uppercase;cursor:pointer;touch-action:none;white-space:nowrap}
 #btn-steal-cargo:active{transform:translateY(2px);box-shadow:none}
+.ui-ico{width:18px;height:18px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;flex-shrink:0}
+#repair-kit-btn{position:absolute;top:78px;left:10px;background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border:2px solid #2ecc71;border-radius:8px;font-weight:bold;font-size:16px;display:none;align-items:center;gap:6px;pointer-events:auto;z-index:50;cursor:pointer;white-space:nowrap}
+#repair-kit-btn.cooling{opacity:.45;border-color:#7f8c8d}
 #action-btn{position:absolute;top:30%;left:50%;transform:translateX(-50%);background:#f1c40f;color:#000;padding:12px 25px;border:3px solid #fff;border-radius:8px;font-weight:bold;font-size:20px;display:none;pointer-events:auto;z-index:50;box-shadow:0 4px 0 #b7950b;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 /* PUERTO Y MODALES */
 #port-menu{background:#2c3e50;border:4px solid #8e44ad;padding:15px;border-radius:10px;width:90%;max-width:400px;max-height:90vh;overflow-y:auto;touch-action:pan-y;box-shadow:0 0 20px #000;color:#fff;box-sizing:border-box}
@@ -119,6 +137,81 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
   .dice-center-box{padding:5px 8px;margin:2px auto}
 }
 
+
+/* LA QUILLA BAJA: comparte el tablero de madera de Dado Mentiroso */
+.card-table-head{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;color:#f8c471;font-size:13px;text-align:center}
+.captain-slots{display:grid;grid-template-columns:repeat(3,minmax(84px,1fr));gap:9px;width:100%;max-width:670px;margin:7px auto;position:relative}
+.captain-slot{border:2px solid #d4af37;border-radius:10px;background:linear-gradient(180deg,#24160c 0%,#140b05 100%);overflow:hidden;text-align:center;min-height:104px;box-shadow:0 4px 10px rgba(0,0,0,.75),inset 0 0 12px rgba(0,0,0,.85);display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease,opacity .35s ease,filter .35s ease}
+.captain-slot.dead{opacity:.32;filter:grayscale(1);border-color:#555;transform:scale(.96)}
+.captain-slot.elim-warn{border-color:#e74c3c;box-shadow:0 0 18px #e74c3c,inset 0 0 16px rgba(231,76,60,.55);animation:capElimPulse .65s ease-in-out infinite alternate}
+@keyframes capElimPulse{from{transform:scale(1.01)}to{transform:scale(1.05)}}
+.captain-slot.targetable{cursor:pointer;border-color:#f1c40f;box-shadow:0 0 14px rgba(241,196,15,.85);animation:captainPulse .95s ease-in-out infinite alternate}
+.captain-slot.bettable{cursor:pointer;border-color:rgba(241,196,15,.85);box-shadow:0 4px 10px rgba(0,0,0,.75),0 0 8px rgba(241,196,15,.28)}
+.captain-slot.bettable:hover{transform:translateY(-3px) scale(1.02);border-color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.85),0 0 14px rgba(241,196,15,.7)}
+.captain-slot.bettable:active{transform:scale(.98)}
+@keyframes captainPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
+.captain-slot.deal-in{animation:capDealSlot .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes capDealSlot{0%{opacity:0;transform:perspective(420px) rotateY(-75deg) scale(.84)}100%{opacity:1;transform:perspective(420px) rotateY(0deg) scale(1)}}
+.captain-slot.slot-impact{animation:capSlotImpact .42s cubic-bezier(.22,1,.36,1)}
+@keyframes capSlotImpact{0%{transform:scale(1)}35%{transform:scale(1.07);box-shadow:0 0 22px rgba(241,196,15,.95)}100%{transform:scale(1)}}
+.captain-slot.slot-shake{animation:capSlotShake .48s ease-in-out}
+@keyframes capSlotShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px) rotate(-2deg)}36%{transform:translateX(7px) rotate(2deg)}54%{transform:translateX(-5px) rotate(-1deg)}72%{transform:translateX(5px) rotate(1deg)}}
+.captain-slot.slot-shuffle{animation:capCompassShuffle .55s cubic-bezier(.22,1,.36,1)}
+@keyframes capCompassShuffle{0%{transform:perspective(400px) rotateY(0deg) scale(1)}45%{transform:perspective(400px) rotateY(90deg) scale(.92)}55%{transform:perspective(400px) rotateY(-90deg) scale(.92)}100%{transform:perspective(400px) rotateY(0deg) scale(1)}}
+.captain-slot.slot-eliminating{animation:capSlotEliminate .65s cubic-bezier(.36,0,.66,-.56) forwards}
+@keyframes capSlotEliminate{0%{transform:scale(1.04);filter:brightness(1.4)}40%{transform:scale(.95) rotate(-3deg);filter:sepia(1) hue-rotate(-40deg) saturate(3)}100%{transform:scale(.92);opacity:.32;filter:grayscale(1)}}
+.captain-slot.round-wave{animation:capRoundWave .46s cubic-bezier(.22,1,.36,1) both}
+@keyframes capRoundWave{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-6px) scale(1.03);border-color:#2ecc71}100%{transform:translateY(0) scale(1)}}
+.captain-slot-head{padding:4px 6px;font-size:11px;font-weight:bold;letter-spacing:.5px;border-bottom:1px solid rgba(0,0,0,.45);display:flex;justify-content:space-between;align-items:center}
+.captain-card{font-size:24px;font-weight:bold;color:#fff8e8;text-shadow:2px 2px 0 #000;min-height:36px;display:flex;align-items:center;justify-content:center;margin:2px 0;position:relative;perspective:360px}
+.captain-card-badge{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 7px;border-radius:50%;background:rgba(255,248,232,.14);border:1.5px solid rgba(241,196,15,.6);position:relative;z-index:2;transition:background .25s,border-color .25s,transform .25s}
+.captain-card-badge.has-val{background:radial-gradient(circle at 30% 30%,rgba(255,250,235,.28),rgba(241,196,15,.14));border-color:#f1c40f;box-shadow:0 2px 8px rgba(0,0,0,.6),inset 0 0 6px rgba(241,196,15,.3)}
+.captain-card-badge.card-flip-in{animation:capCardFlipIn .44s cubic-bezier(.22,1,.36,1) both}
+@keyframes capCardFlipIn{0%{opacity:0;transform:rotateY(-90deg) scale(.55)}65%{opacity:1;transform:rotateY(12deg) scale(1.14)}100%{opacity:1;transform:rotateY(0deg) scale(1)}}
+.captain-card-badge.card-slam-in{animation:capCardSlamIn .46s cubic-bezier(.22,1,.36,1) both}
+@keyframes capCardSlamIn{0%{opacity:0;transform:translateY(-22px) scale(1.45)}60%{opacity:1;transform:translateY(2px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.captain-card-ghost{position:absolute;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 7px;border-radius:50%;background:rgba(255,248,232,.2);border:1.5px solid rgba(255,255,255,.5);color:#fff8e8;font-size:22px;font-weight:bold;z-index:1;pointer-events:none;animation:capCardKnockOut .48s cubic-bezier(.4,0,.85,.4) forwards}
+@keyframes capCardKnockOut{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}30%{opacity:.95;transform:translate(10px,4px) rotate(12deg) scale(.95)}100%{opacity:0;transform:translate(34px,26px) rotate(32deg) scale(.45)}}
+.captain-card-ghost.anchor-drag{animation:capAnchorDragOut .46s cubic-bezier(.4,0,.85,.4) forwards}
+@keyframes capAnchorDragOut{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(32px) scale(.5)}}
+.captain-bets{font-size:11px;color:#f8d68a;padding:0 4px}
+.captain-token-row{display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:wrap;padding:3px 4px 6px;min-height:22px}
+.cap-coin{display:inline-flex;align-items:center;gap:1px;padding:1px 5px;border-radius:10px;font-size:10px;font-weight:bold;border:1px solid rgba(0,0,0,.6);box-shadow:0 1px 2px rgba(0,0,0,.8);transition:transform .2s}
+.cap-coin.coin-pop{animation:capCoinBounce .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes capCoinBounce{0%{transform:scale(.35) translateY(-10px);filter:brightness(1.6)}60%{transform:scale(1.24) translateY(1px)}100%{transform:scale(1) translateY(0);filter:brightness(1)}}
+.cap-coin.gold{background:linear-gradient(145deg,#ffe066,#d4ac0d);color:#1c140d}
+.cap-coin.silver{background:linear-gradient(145deg,#f2f4f4,#95a5a6);color:#1c140d}
+.cap-coin.bronze{background:linear-gradient(145deg,#e59866,#a04000);color:#fff}
+.cap-coin.copper{background:linear-gradient(145deg,#d37a47,#7e3517);color:#fff}
+.captain-players{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:5px auto}
+.captain-player{background:rgba(0,0,0,.62);border:1px solid #8c5828;border-radius:7px;padding:5px 8px;font-size:11px;min-width:96px;transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s,box-shadow .22s}
+.captain-player.active{border:2px solid #f1c40f;color:#f1c40f;box-shadow:0 0 10px rgba(241,196,15,.45);transform:translateY(-2px)}
+.captain-hand{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:7px auto;max-width:700px}
+.captain-playing-card{min-width:52px;min-height:68px;border:2px solid #d8c6a2;border-radius:7px;background:linear-gradient(180deg,#fffaf0 0%,#e6d5b8 100%);color:#1c140d;font-weight:bold;font-size:18px;box-shadow:2px 3px 0 #000;padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s,opacity .2s}
+.captain-playing-card.deal-hand{animation:capDealHand .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes capDealHand{0%{opacity:0;transform:translateY(26px) scale(.82) rotate(-6deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}}
+.captain-playing-card:hover:not(:disabled){transform:translateY(-5px) scale(1.03);box-shadow:2px 7px 10px rgba(0,0,0,.75)}
+.captain-playing-card.selected{outline:3px solid #f1c40f;transform:translateY(-7px) scale(1.04);box-shadow:0 0 14px #f1c40f}
+.captain-playing-card.special{background:linear-gradient(145deg,#f9e79f 0%,#d4ac0d 55%,#9a7d0a 100%);border-color:#fff;color:#1c140d}
+.captain-playing-card:disabled{opacity:.35;cursor:default}
+.cap-card-top{font-size:9px;font-weight:bold;padding:3px 4px;text-align:center;border-bottom:1px solid rgba(0,0,0,.25);letter-spacing:.3px}
+.cap-card-val{font-size:20px;font-weight:900;padding:5px 4px;text-align:center;line-height:1.1}
+.captain-color-btn{border:2px solid #fff;border-radius:7px;padding:8px 10px;font-weight:bold;cursor:pointer;min-width:86px;box-shadow:0 3px 0 #000;transition:transform .14s,box-shadow .14s}
+.captain-color-btn:hover:not(:disabled){transform:translateY(-2px)}
+.captain-color-btn:active{transform:translateY(2px);box-shadow:none}
+.captain-color-btn:disabled{opacity:.3;cursor:default}
+/* CAPA DE ANIMACIONES FLUIDAS (CARTAS VOLADORAS, MONEDAS Y EFECTOS) */
+.captain-fx-layer{position:fixed;inset:0;pointer-events:none;z-index:260;overflow:hidden}
+.cap-fly-card{position:fixed;width:54px;height:72px;border:2px solid #f1c40f;border-radius:8px;background:linear-gradient(180deg,#fffaf0 0%,#e6d5b8 100%);color:#1c140d;font-weight:bold;box-shadow:0 10px 22px rgba(0,0,0,.85),0 0 12px rgba(241,196,15,.55);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform-origin:center center;will-change:transform,opacity}
+.cap-fly-card.special{background:linear-gradient(145deg,#f9e79f 0%,#d4ac0d 55%,#9a7d0a 100%);border-color:#fff}
+.cap-fly-coin{position:fixed;padding:4px 9px;border-radius:14px;font-size:13px;font-weight:bold;border:2px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.85),0 0 12px rgba(241,196,15,.7);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;will-change:transform,opacity}
+.cap-float-badge{position:fixed;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:900;background:rgba(15,10,5,.92);border:1.5px solid #f1c40f;color:#f1c40f;text-shadow:1px 1px 0 #000;box-shadow:0 4px 12px rgba(0,0,0,.85);white-space:nowrap;will-change:transform,opacity}
+.cap-float-badge.up{border-color:#2ecc71;color:#2ecc71}
+.cap-float-badge.down{border-color:#e74c3c;color:#ff7675}
+.cap-ripple-ring{position:fixed;width:54px;height:54px;border-radius:50%;border:3px solid #f1c40f;box-shadow:0 0 14px rgba(241,196,15,.8);will-change:transform,opacity}
+.cap-compass-spinner{position:fixed;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle,#f9e79f 0%,#d4ac0d 65%,#7d6608 100%);border:3px solid #fff;box-shadow:0 0 25px rgba(241,196,15,.95),0 8px 20px rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;font-size:36px;will-change:transform,opacity}
+@media(max-width:430px){.captain-slots{gap:5px}.captain-slot{min-height:92px}.captain-playing-card{min-width:44px;min-height:60px}.cap-card-val{font-size:17px}}
+
 /* PANTALLA DE CARGA */
 #loading-screen{background:radial-gradient(ellipse at 50% 130%,#1b4a6b 0%,#0b1a2b 70%);z-index:500}
 .ld-title{color:#f1c40f;font-size:34px;font-weight:bold;text-shadow:3px 3px 0 #000;letter-spacing:4px;margin-bottom:46px;animation:floatTitle 3s ease-in-out infinite}
@@ -136,6 +229,7 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
 <canvas id="gameCanvas"></canvas>
 <div id="msg-area"></div>
 <button id="action-btn">ACCIÓN</button>
+<button id="repair-kit-btn"><img src="images/UI/kit-de-reparacion.png" class="ui-ico" alt="" onerror="this.replaceWith('🧰')"><span id="repair-kit-txt">x0</span></button>
 
 <div id="dialog-modal">
     <div id="dialog-text" style="margin-bottom:20px;font-style:italic"></div>
@@ -146,10 +240,12 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
 <div id="main-menu" class="ui-layer visible">
     <img src="images/UI/Titulo.png" class="game-title-img" alt="DREADWATER" onerror="this.style.display='none';document.getElementById('title-txt').style.display='block'">
     <h1 id="title-txt">DREADWATER</h1>
-    <button class="menu-btn btn-play" onclick="startGame()">JUGAR</button>
-    <button class="menu-btn" onclick="showSettings()">AJUSTES</button>
-    <button class="menu-btn" onclick="showHowTo()">CÓMO JUGAR</button>
-    <button class="menu-btn" onclick="showAbout()">ACERCA DE</button>
+    <div class="main-menu-options">
+        <button class="menu-btn btn-play" onclick="startGame()">JUGAR</button>
+        <button class="menu-btn" onclick="showSettings()">AJUSTES</button>
+        <button class="menu-btn" onclick="showHowTo()">CÓMO JUGAR</button>
+        <button class="menu-btn" onclick="showAbout()">ACERCA DE</button>
+    </div>
 </div>
 
 <div id="loading-screen" class="ui-layer">
@@ -168,6 +264,12 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
     <button class="menu-btn" id="btn-ambient" onclick="toggleSetting('ambient')">AMBIENTE: ON</button>
     <button class="menu-btn" id="btn-sound" onclick="toggleSetting('sound')">SONIDO: ON</button>
     <button class="menu-btn" id="btn-vibrate" onclick="toggleSetting('vibrate')">VIBRACIÓN: ON</button>
+    <div id="dev-tools">
+        <div style="color:#bb8fce;font-weight:bold;margin-bottom:6px">MODO DESARROLLADOR</div>
+        <input id="dev-code" type="text" maxlength="24" placeholder="INTRODUCIR CÓDIGO" autocomplete="off" autocapitalize="characters">
+        <button id="dev-activate" onclick="activateDeveloperMode()">ACTIVAR</button>
+        <div id="dev-status"></div>
+    </div>
     <button class="menu-btn" id="btn-reset" style="border-color:#e74c3c;color:#e74c3c" onclick="resetSave()">🗑️ BORRAR PARTIDA</button>
     <button class="menu-btn" onclick="showMain()">VOLVER</button>
 </div>
@@ -200,7 +302,7 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
 
         ⛈️ <b>Tormentas:</b> cubren todo el mapa. Muy lejos del centro (gris más claro) solo llueve sin daño; en la tormenta fuerte (gris claro) el manejo es complicado y causa daño muy leve; en el ojo (gris oscuro) el manejo es muy complicado y el daño mayor.<br><br>
 
-        🔪 <b>Navajas y resistencia:</b> en el astillero puedes poner navajas en el casco (más daño al embestir) y mejorar la resistencia (menos daño al chocar).
+        🔪 <b>Navajas y resistencia:</b> en el astillero puedes poner navajas en la proa del barco (más daño al embestir de frente) y mejorar la resistencia (menos daño al chocar).
     </div>
     <button class="menu-btn" onclick="showMain()">VOLVER</button>
 </div>
@@ -220,17 +322,17 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
         <button id="btn-steal-cargo">🏴‍☠️ ROBAR CARGAMENTO</button>
         <div class="btn" id="btn-anchor">⚓</div>
         <div class="control-group">
-            <div class="btn" id="btn-left">⬅️</div>
-            <div class="btn" id="btn-right">➡️</div>
+            <div class="btn" id="btn-left"><img src="images/UI/boton-direccional.png" class="ui-ctrl-ico" alt="⬅️" onerror="this.replaceWith('⬅️')"></div>
+            <div class="btn" id="btn-right"><img src="images/UI/boton-direccional.png" class="ui-ctrl-ico rot-r" alt="➡️" onerror="this.replaceWith('➡️')"></div>
         </div>
     </div>
     <div class="fire-controls" id="fire-controls">
-        <div class="btn btn-fire" id="btn-shoot-f" style="visibility:hidden">⬆️💣</div>
+        <div class="btn btn-fire" id="btn-shoot-f" style="visibility:hidden"><img src="images/UI/disparar-proa.png" class="ui-ctrl-ico fire-f" alt="⬆️💣" onerror="this.replaceWith('⬆️💣')"></div>
         <div style="display:flex;gap:10px">
-            <div class="btn btn-fire" id="btn-shoot-l">⬅️💣</div>
-            <div class="btn btn-fire" id="btn-shoot-r">💣➡️</div>
+            <div class="btn btn-fire" id="btn-shoot-l"><img src="images/UI/disparar.png" class="ui-ctrl-ico fire-l" alt="⬅️💣" onerror="this.replaceWith('⬅️💣')"></div>
+            <div class="btn btn-fire" id="btn-shoot-r"><img src="images/UI/disparar.png" class="ui-ctrl-ico" alt="💣➡️" onerror="this.replaceWith('💣➡️')"></div>
         </div>
-        <div class="btn btn-fire" id="btn-shoot-b" style="visibility:hidden">⬇️💣</div>
+        <div class="btn btn-fire" id="btn-shoot-b" style="visibility:hidden"><img src="images/UI/disparar-proa.png" class="ui-ctrl-ico fire-b" alt="⬇️💣" onerror="this.replaceWith('⬇️💣')"></div>
     </div>
 </div>
 
@@ -250,6 +352,47 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
         </div>
     </div>
     <div id="dice-board"></div>
+</div>
+
+
+<div id="captain-screen" style="position:fixed;inset:0;z-index:121;background:radial-gradient(circle at center,#2b180a 0%,#120903 100%);display:none;flex-direction:column;box-sizing:border-box;padding:6px 10px;color:#fff;touch-action:manipulation">
+ <div id="captain-topbar" class="dice-topbar" style="display:flex;justify-content:space-between;align-items:center;max-width:920px;width:100%;margin:0 auto 5px;gap:6px;flex-wrap:wrap">
+  <div class="dice-hud-group" id="captain-hud">🏴‍☠️ LA QUILLA BAJA</div>
+  <div class="dice-top-btns"><button class="dice-mini-btn" onclick="openCaptainRules()">📜 Reglas</button><button class="dice-mini-btn surrender" onclick="surrenderCaptainGame()">🏳️ Salir</button></div>
+ </div>
+ <div id="captain-board" style="flex:1;width:100%;max-width:920px;margin:0 auto;border-radius:14px;border:5px solid #3b1e08;outline:2px solid rgba(241,196,15,.22);outline-offset:-8px;box-shadow:inset 0 0 40px rgba(0,0,0,.88),0 6px 20px rgba(0,0,0,.85);background:repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0px,rgba(0,0,0,.24) 2px,transparent 2px,transparent 46px),repeating-linear-gradient(90deg,rgba(255,210,150,.03) 0px,rgba(255,210,150,.03) 4px,rgba(0,0,0,.06) 4px,rgba(0,0,0,.06) 9px),linear-gradient(180deg,#6e411d 0%,#542f12 52%,#3f210a 100%);display:flex;flex-direction:column;justify-content:space-between;padding:10px 14px;box-sizing:border-box;overflow-y:auto;position:relative"></div>
+ <div id="captain-fx-layer" class="captain-fx-layer"></div>
+</div>
+<div id="captain-rules-modal" class="dice-modal">
+ <h2 style="font-size:20px;margin-bottom:10px">📜 REGLAS: LA QUILLA BAJA</h2>
+ <div style="text-align:left;font-size:13px;line-height:1.5;color:#ecf0f1;margin-bottom:14px">
+  🪙 <b>Participantes y tablero:</b> Compiten <b>3 jugadores</b> (Tú con <b>Oro 🪙</b>, Barbanegra con <b>Plata 🥈</b> y La Viuda con <b>Bronce 🥉</b>) alrededor de <b>6 naipes de colores</b>.<br><br>
+  🎯 <b>Preparación:</b> Antes de repartir, cada jugador coloca <b>1 moneda</b> en el naipe que elija. Luego cada uno recibe <b>5 cartas</b> y el resto forma el <b>mazo de robo</b>.<br><br>
+  🔄 <b>Mecánica de cada turno (en orden estricto):</b><br>
+  <b>1. Apostar 1 moneda:</b> Pon una moneda en cualquier naipe activo (máx. 4 monedas por naipe; si todos están llenos, se omite).<br>
+  <b>2. Jugar 1 carta:</b> Coloca una carta de tu mano sobre un naipe válido, sobrescribiendo su número anterior.<br>
+  <b>3. Robar carta:</b> Tomas 1 carta del mazo para volver a tener 5 en mano.<br><br>
+  🃏 <b>Cartas y comodines piratas:</b><br>
+  • <b>Numéricas (1 al 7):</b> Solo se juegan en el naipe de su mismo color.<br>
+  • <b>❓ Carta Misteriosa (?):</b> Se juega en cualquier naipe activo y le asigna un número aleatorio del <b>1 al 7</b>.<br>
+  • <b>💀 Calavera Maldita (0):</b> Se juega en cualquier naipe activo y fija su valor en <b>0</b>.<br>
+  • <b>🧭 Brújula del Caos:</b> Mezcla y redistribuye al azar los números de todos los naipes que tienen carta en juego.<br><br>
+  ⚔️ <b>Eliminación y empates:</b> En el momento exacto en que <b>todos los naipes activos tienen carta</b>, se evalúa el mínimo:<br>
+  • El naipe con el <b>número más bajo</b> es eliminado junto con sus monedas, se limpian las cartas de la mesa (las monedas supervivientes se conservan) y empieza una nueva ronda.<br>
+  • <b>Empates:</b> Si dos o más naipes empatan en el número más bajo, <b>nadie es eliminado</b> y la ronda continúa hasta romper el empate.<br><br>
+  🏆 <b>Victoria:</b> Termina cuando quedan <b>3 naipes en pie</b> (o se agotan mazo y manos). Gana quien tenga más monedas en los naipes supervivientes (premio <b>×3</b>).
+ </div>
+ <button class="btn-ui" style="padding:8px 24px;font-size:15px;margin-top:0" onclick="closeCaptainRules()">ENTENDIDO</button>
+</div>
+<div id="captain-surrender-modal" class="dice-modal">
+ <h2 style="font-size:20px;color:#e74c3c;margin-bottom:10px">🏳️ ¿ABANDONAR LA MESA?</h2>
+ <div style="font-size:14px;line-height:1.5;margin-bottom:16px">
+  Si abandonas la partida ahora perderás tu apuesta y regresarás a la taberna.
+ </div>
+ <div style="display:flex;gap:10px;justify-content:center">
+  <button class="btn-ui" style="padding:8px 18px;font-size:14px;margin-top:0;background:#c0392b" onclick="confirmCaptainSurrender()">Sí, salir</button>
+  <button class="btn-ui" style="padding:8px 18px;font-size:14px;margin-top:0;background:#27ae60" onclick="closeCaptainSurrender()">Seguir jugando</button>
+ </div>
 </div>
 
 <div id="dice-rules-modal" class="dice-modal">
@@ -291,7 +434,8 @@ h2{color:#f1c40f;text-align:center;margin:0 0 15px;text-shadow:2px 2px 0 #000;te
 // ============================================================
 // DREADWATER - DX GAMES
 // ============================================================
-const VERSION = 'beta 0.6.0';
+const VERSION = 'beta 0.7.0';
+const MINIMAP_SCALE = 0.85;   // tamaño visual del minimapa (1 = 150 px). No cambia el alcance ni los valores
 document.getElementById('ver').textContent = VERSION;
 
 // === AJUSTES DE BALANCE (todo lo que se toca al balancear está aquí) ===
@@ -385,7 +529,6 @@ const PORT_ADVICE = [
     "El Fantasma solo aparece de noche. De día, el mar es tuyo.",
     "Los barcos grandes nunca huyen. Si te topas con uno, pelea o muere.",
     "Marca tu destino en el mapa y sigue la flecha dorada. El mar es muy grande para ir a ciegas.",
-    "Si navegas en círculos tres veces seguidas, aparece el Kraken.",
     "Dicen que bajo el Abismo Negro duerme un tesoro que nadie ha podido sacar.",
     "Nunca confíes en un barco que no se mueve: puede ser un naufragio... o una trampa.",
     "Donde hay gaviotas, hay tierra cerca. Si las ves, busca puerto o isla.",
@@ -402,7 +545,7 @@ const RUMORS = [
     { text: "Un viejo marinero vio un cofre flotando cerca de Cabo Fin del Mundo.", loc: 'fake', near: 'Cabo Fin del Mundo' },
     { text: "A veces por las noches se ve un extraño barco verde surcando el mar sin hacer ruido.", loc: null },
     { text: "Dicen que El Cazador huele el oro: si llevas mucho encima, te encontrará.", loc: null },
-    { text: "Si navegas en círculos tres veces seguidas, aparece el Kraken.", loc: null },
+    { text: "Si navegas en círculos tres veces seguidas, aparece el Kraken.", loc: null, kraken: true },
     { text: "El ron se acaba más rápido si navegas de noche. Mejor duerme en puerto.", loc: null },
     { text: "Los barcos pequeños huyen de ti si te ven fuerte, pero te cazan si te ven herido.", loc: null },
     { text: "Dicen que bajo el Abismo Negro duerme un tesoro que nadie ha podido sacar.", loc: null },
@@ -426,7 +569,9 @@ const SHIP_SKINS = [
     { id: 'dorado',    name: 'Pirata Dorado',    rarity: 'Muy Raro',   color: '#f1c40f', price: 50000, path: 'images/skins/barco-pirata-dorado.png',    sprite: 'skin_dorado',    reqBigPort: true },
     { id: 'nocturno',  name: 'Pirata Nocturno',  rarity: 'Muy Raro',   color: '#9b59b6', price: 55000, path: 'images/skins/barco-pirata-nocturno.png',  sprite: 'skin_nocturno',  reqBigPort: true, reqNight: true },
     { id: 'espectral', name: 'Pirata Espectral', rarity: 'Muy Raro',   color: '#1abc9c', price: 60000, path: 'images/skins/barco-pirata-espectral.png', sprite: 'skin_espectral', reqBigPort: true, reqNight: true, reqUltratumba: true },
-    { id: 'fantasma',  name: 'Barco Fantasma',   rarity: 'Especial',   color: '#2ecc71', price: 0,     path: 'images/skins/barco-fantasma.png',         sprite: 'skin_fantasma',  secret: true }
+    { id: 'fantasma',  name: 'Barco Fantasma',   rarity: 'Especial',   color: '#2ecc71', price: 0,     path: 'images/skins/barco-fantasma.png',         sprite: 'skin_fantasma',  secret: true },
+    { id: 'kraken',    name: 'Azote del Kraken',  rarity: 'Secreto',    color: '#8e44ad', price: 0,     path: 'images/skins/barco-azote-kraken-0.png', sprite: 'skin_kraken',   secret: true },
+    { id: 'abismo',    name: 'Navío del Abismo',  rarity: 'Secreto',    color: '#2c3e50', price: 0,     path: 'images/skins/barco-navio-abismo.png',  sprite: 'skin_abismo',   secret: true }
 ];
 
 (function loadAssets() {
@@ -445,10 +590,30 @@ const SHIP_SKINS = [
         portMed: "images/sprites/puerto-mediano-sheet.png",
         portBig: "images/sprites/puerto-grande-sheet.png",
         minimap: "images/UI/Minimapa.png",
+        uiDay: "images/UI/dia.png",
+        uiNight: "images/UI/noche.png",
+        uiUltratumba: "images/UI/noche-de-ultratumba.png",
+        uiMap: "images/UI/mapa-del-tesoro.png",
+        uiGold: "images/UI/oro.png",
+        uiRum: "images/UI/ron.png",
+        uiArrow: "images/UI/flecha.png",
+        uiRepairKit: "images/UI/kit-de-reparacion.png",
+        uiFirstMate: "images/UI/primer-oficial.png",
+        uiCannonball: "images/UI/bala-de-canon.png",
+        uiCannon: "images/UI/canon.png",
         gull: "images/sprites/gaviota-volando-sheet.png",
-        wreck: "images/sprites/barco-naufragio.png"
+        wreck: "images/sprites/barco-naufragio.png",
+        krakenHead: "images/sprites/kraken-cabeza.png",
+        krakenHeadRoar: "images/sprites/kraken-cabeza-rugido.png",
+        krakenHeadDead: "images/sprites/kraken-cabeza-derrotado.png",
+        krakenTentacle: "images/sprites/kraken-tentaculo.png",
+        krakenTentacleRed: "images/sprites/kraken-tentaculo-rojo.png"
     };
     SHIP_SKINS.forEach(s => { imgs[s.sprite] = s.path; });
+    // Barco de recompensa animado cuadro por cuadro (8 cuadros)
+    for (let i = 0; i < 8; i++) {
+        imgs['skin_abismo_f' + i] = 'images/skins/barco-navio-abismo-' + i + '.png';
+    }
     const getOpaqueBBox = im => {
         try {
             const c = document.createElement('canvas');
@@ -488,7 +653,8 @@ const SHIP_SKINS = [
         battleMed: "audio/music/batallamedia.mp3",
         battleSmall: "audio/music/batallafacil.mp3",
         dia: "audio/music/dia.m4a",
-        noche: "audio/music/noche.mp3"
+        noche: "audio/music/noche.mp3",
+        quillaBaja: "audio/music/quilla-baja.mp3"
     };
     for (const k in tracks) {
         const a = new Audio(); a.preload = (k === 'menu' || k === 'ambient' || k === 'dia' || k === 'noche') ? 'auto' : 'none';
@@ -513,7 +679,7 @@ function playDayNightMusic() {
 }
 function updateAudioSettings() {
     if (settings.ambient) audio.ambient.play().catch(() => {}); else audio.ambient.pause();
-    if (!settings.music) stopMusic(); else if (gameState === STATE.MENU) playMusic('menu'); else if (gameState === STATE.ROAMING) playDayNightMusic();
+    if (!settings.music) stopMusic(); else if (gameState === STATE.MENU) playMusic('menu'); else if (typeof captainGame !== 'undefined' && captainGame.active) playMusic('quillaBaja'); else if (gameState === STATE.ROAMING || gameState === STATE.PORT) playDayNightMusic();
 }
 
 // --- Efectos de sonido (generados con WebAudio, sin archivos) ---
@@ -542,7 +708,8 @@ function noise(d, vol, cutoff) {
 const sfxFiles = {
     cannon: new Audio('audio/sounds/canon-disparo-8bit.mp3'),
     hit: new Audio('audio/sounds/barco-impacto-8bit.mp3'),
-    ghost: new Audio('audio/sounds/barco-fantasma-8bit.mp3')
+    ghost: new Audio('audio/sounds/barco-fantasma-8bit.mp3'),
+    kraken: new Audio('audio/sounds/kraken-rugido.mp3')
 };
 function playSfxFile(name) {
     const a = sfxFiles[name];
@@ -556,6 +723,7 @@ function sfx(name) {
         if (name === 'cannon') { if (playSfxFile('cannon')) return; noise(0.25, 0.5, 700); tone(130, 0.2, 'sine', 0.5, 40); }
         else if (name === 'hit') { if (playSfxFile('hit')) return; noise(0.15, 0.4, 1400); }
         else if (name === 'ghost') { if (playSfxFile('ghost')) return; tone(110, 1.2, 'sawtooth', 0.2, 55); }
+        else if (name === 'kraken') { if (playSfxFile('kraken')) return; tone(70, 2.0, 'sawtooth', 0.25, 45); noise(1.5, 0.3, 400); }
         else if (name === 'bump') tone(90, 0.12, 'triangle', 0.4, 50);
         else if (name === 'coin') { tone(880, 0.1, 'square', 0.12); setTimeout(() => { try { tone(1320, 0.15, 'square', 0.12); } catch (e) {} }, 90); }
         else if (name === 'sink') { tone(220, 0.9, 'sawtooth', 0.2, 40); noise(0.6, 0.3, 500); }
@@ -566,6 +734,12 @@ function sfx(name) {
 const STATE = { MENU: 0, ROAMING: 1, BATTLE: 2, PORT: 3, SINKING: 4, MAP: 5 };
 let gameState = STATE.MENU, gameTime = 0, dayClock = 0, wasNight = false;
 let hunterCD = 0, ghostCD = 0, resolving = false, lastBattleType = null, lostGold = 0, currentAction = null;
+// === EL KRAKEN (jefe opcional) ===
+let krakenCD = 0, krakenDefeated = false, krakenWins = 0, krakenActive = false;
+let krakenEventActive = false, krakenOverlapRolled = false; // evento activado por rumor; dado ya tirado en esta coincidencia
+let circleTurn = 0, circleStartX = 0, circleStartY = 0, prevPAngle = 0, circleInit = false;
+let krakenGrabbed = false, krakenGrabTaps = 0, krakenGrabTimer = 0, krakenGrabNeed = 12;
+const KRAKEN_CFG = { p1Hp: 1000, p2Hp: 3000, headR: 56, tentDmg1: 12, tentDmg2: 16, grabBite: 60, ramMin: 105, ramMax: 175 };
 let ultratumba = false, ultratumbaTimer = 0; // evento noche de ultratumba
 // Misiones de taberna (beta 0.5.0): una activa a la vez, se guarda en el checkpoint
 let activeMission = null, offeredMissions = [];
@@ -581,8 +755,10 @@ const player = {
     inventory: { gold: 50, rum: 10 }, reloadTimer: 0, mapCount: 0, rumConsumptionTimer: 0, spawnPort: "Desesperanza",
     upgrades: { sails: 0, hull: 0, cannons: 0, blades: 0, resistance: 0, frontCannon: false, rearCannon: false },
     ownedSkins: ['original'],
-    equippedSkin: 'original'
+    equippedSkin: 'original',
+    repairKits: 0
 };
+let repairKitCD = 0; // frames de enfriamiento del kit (15 s = 900)
 const maxSpeed = () => player.baseMaxSpeed + player.upgrades.sails * 0.4;
 
 // === MAPA FIJO ===
@@ -623,12 +799,13 @@ const keys = { Left: false, Right: false };
 const $ = id => document.getElementById(id);
 const ui = {
     mainMenu: $('main-menu'), settingsMenu: $('settings-menu'), aboutMenu: $('about-menu'), howtoMenu: $('howto-menu'), mapScreen: $('map-screen'),
-    actionBtn: $('action-btn'), portScreen: $('port-screen'), controls: $('game-controls'), fireControls: $('fire-controls'),
+    actionBtn: $('action-btn'), repairKitBtn: $('repair-kit-btn'), portScreen: $('port-screen'), controls: $('game-controls'), fireControls: $('fire-controls'),
     btnShootL: $('btn-shoot-l'), btnShootR: $('btn-shoot-r'), btnShootF: $('btn-shoot-f'), btnShootB: $('btn-shoot-b'),
     anchorBtn: $('btn-anchor'), resultScreen: $('result-screen'), portContent: $('port-content'), portTitle: $('port-title')
 };
 const fireBtns = [ui.btnShootL, ui.btnShootR, ui.btnShootF, ui.btnShootB];
 ui.actionBtn.onclick = () => { if (currentAction) currentAction(); };
+ui.repairKitBtn.onclick = () => useRepairKit();
 
 // === DÍA / NOCHE ===
 // El día dura lo que dura dia.m4a y la noche lo que dura noche.mp3.
@@ -654,9 +831,9 @@ const isNight = () => darkness() > 0.6;
 function saveGame(silent) {
     // Las misiones activas no se conservan al guardar y salir: si sales, se cancelan sin dar oro
     const savedTreasures = treasureSites.filter(t => t.active && !t.missionLoot);
-    const d = { gold: player.inventory.gold, rum: player.inventory.rum, spawnX: player.savedPos.x, spawnY: player.savedPos.y,
+    const d = { gold: developerMode && Number.isFinite(developerBaseGold) ? developerBaseGold : player.inventory.gold, rum: player.inventory.rum, spawnX: player.savedPos.x, spawnY: player.savedPos.y,
         port: player.spawnPort, upgrades: player.upgrades, maps: player.mapCount, treasures: savedTreasures, wrecks: wrecks, rumor: rumorMark, visited: visitedPorts, mission: null,
-        bounty: bounty, ownedSkins: player.ownedSkins, equippedSkin: player.equippedSkin };
+        bounty: bounty, ownedSkins: player.ownedSkins, equippedSkin: player.equippedSkin, krakenEvent: krakenEventActive, krakenWins: krakenWins, repairKits: player.repairKits };
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) {}
     if (!silent) showMsg("¡CHECKPOINT GUARDADO!", "#2ecc71");
 }
@@ -685,6 +862,8 @@ function loadGame() {
     player.ownedSkins = Array.isArray(d.ownedSkins) ? d.ownedSkins.filter(id => validSkinIds.includes(id)) : ['original'];
     if (!player.ownedSkins.includes('original')) player.ownedSkins.unshift('original');
     player.equippedSkin = (d.equippedSkin && player.ownedSkins.includes(d.equippedSkin)) ? d.equippedSkin : 'original';
+    krakenEventActive = !!d.krakenEvent; krakenWins = n(d.krakenWins, 0);
+    player.repairKits = Math.max(0, Math.min(3, n(d.repairKits, 0)));
     if (d.bounty && d.bounty.timer > 0) {
         bounty = d.bounty;
         if (bounty.kind === 'hunter') {
@@ -946,6 +1125,7 @@ function updateStorm() {
 // JUGAR: muestra la pantalla de carga (barco navegando sobre las olas) y arranca cuando las imágenes están listas
 const LOAD_TIPS = ["⚓ Suelta el ancla para amarrar, excavar o inspeccionar", "🛌 Descansa en un puerto para guardar tu partida", "🗺️ Toca el minimapa para pausar y marcar un destino", "🌙 De noche el mar esconde cosas...", "🍾 Sin ron, la tripulación navega más lento", "💀 Los naufragios guardan botín... y trampas"];
 let loadingActive = false, firstLoad = true;
+let developerMode = false, developerBaseGold = null;
 function startGame() {
     if (loadingActive) return;
     loadingActive = true;
@@ -971,7 +1151,9 @@ function startGame() {
     })();
 }
 function beginGame() {
-    loadGame(); ui.controls.style.display = 'flex'; gameState = STATE.ROAMING;
+    loadGame();
+    if (developerMode) { developerBaseGold = player.inventory.gold; player.inventory.gold = 999999; player.ownedSkins = SHIP_SKINS.map(s => s.id); }
+    ui.controls.style.display = 'flex'; gameState = STATE.ROAMING;
     updateAudioSettings(); showMsg("¡DREADWATER TE ESPERA!", "#f1c40f"); showHints();
 }
 function showHints() {
@@ -982,9 +1164,24 @@ function showHints() {
         .forEach((t, i) => setTimeout(() => showMsg(t, "#ecf0f1"), 3400 * (i + 1)));
 }
 function showSettings() { hideAllMenus(); ui.settingsMenu.classList.add('visible'); }
+function activateDeveloperMode() {
+    const input = $('dev-code'), status = $('dev-status');
+    if ((input.value || '').trim().toUpperCase() !== 'CHILITO') {
+        status.textContent = 'CÓDIGO INCORRECTO';
+        status.style.color = '#e74c3c';
+        return;
+    }
+    developerMode = true;
+    player.ownedSkins = SHIP_SKINS.map(s => s.id);
+    status.textContent = 'MODO DESARROLLADOR ACTIVADO';
+    status.style.color = '#2ecc71';
+    input.value = '';
+}
+$('dev-code').addEventListener('keydown', e => { if (e.key === 'Enter') activateDeveloperMode(); });
+
 function showAbout() { hideAllMenus(); ui.aboutMenu.classList.add('visible'); }
 function showHowTo() { hideAllMenus(); ui.howtoMenu.classList.add('visible'); }
-function showMain() { hideAllMenus(); ui.mainMenu.classList.add('visible'); playMusic('menu'); }
+function showMain() { hideAllMenus(); ui.mainMenu.classList.add('visible'); const opts = document.querySelector('.main-menu-options'); if (opts) opts.scrollTop = 0; playMusic('menu'); }
 function hideAllMenus() { [ui.mainMenu, ui.settingsMenu, ui.aboutMenu, ui.howtoMenu, ui.mapScreen].forEach(e => e.classList.remove('visible')); }
 function toggleSetting(k) {
     settings[k] = !settings[k]; initAudio();
@@ -1078,6 +1275,7 @@ function goToMainMenu() {
     resetKeys();
     ui.mapScreen.classList.remove('visible'); ui.controls.style.display = 'none'; ui.actionBtn.style.display = 'none'; ui.fireControls.style.display = 'none';
     if (typeof closeDiceOverlay === 'function') closeDiceOverlay();
+    if (typeof closeCaptainOverlay === 'function') closeCaptainOverlay(true);
     gameState = STATE.MENU; exitLandscape(); showMain();
 }
 mapCanvas.addEventListener('touchstart', e => {
@@ -1113,64 +1311,73 @@ function drawTriangle(c, x, y, size, angle) {
     c.moveTo(0, -size); c.lineTo(size / 1.5, size); c.lineTo(-size / 1.5, size); c.closePath();
     c.fillStyle = "#bdc3c7"; c.fill(); c.lineWidth = 1; c.strokeStyle = "black"; c.stroke(); c.restore();
 }
+function drawMapSprite(c, key, x, y, size, angle = 0, rotateShip = false, alpha = 1) {
+    const img = sprites[key];
+    if (!img || !img.complete || !img.naturalWidth) return false;
+    c.save(); c.translate(x, y);
+    if (rotateShip) c.rotate(angle + Math.PI);
+    c.globalAlpha = alpha;
+    const frames = ANIM_FRAMES[key];
+    let iw = img.naturalWidth, sx = 0;
+    if (frames) { iw = img.naturalWidth / frames; sx = Math.floor(gameTime / ANIM_STEP[key]) % frames * iw; }
+    const ratio = img.naturalHeight / iw;
+    const dw = size, dh = size * ratio;
+    c.drawImage(img, sx, 0, iw, img.naturalHeight, -dw / 2, -dh / 2, dw, dh);
+    c.restore();
+    return true;
+}
+function playerBowHits(tx, ty) {
+    const dx = tx - player.gX, dy = ty - player.gY;
+    const d = Math.hypot(dx, dy) || 1;
+    const forwardX = Math.sin(player.angle), forwardY = -Math.cos(player.angle);
+    return (dx / d) * forwardX + (dy / d) * forwardY > 0.75;
+}
 function drawFullMap() {
     mapCtx.fillStyle = "#1a252f"; mapCtx.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
     mapCtx.save();
     const cx = mapCanvas.width / 2, cy = mapCanvas.height / 2, z = mapCam.zoom;
     mapCtx.translate(cx + mapCam.x, cy + mapCam.y); mapCtx.scale(z, z); mapCtx.translate(-cx, -cy);
-    const scale = cx / 70000;   // el mundo real llega a ~60000
+    const scale = cx / 70000;
     if (storm) {
-        // Gris más claro en todo el mapa (lluvia lejana)
         mapCtx.fillStyle = 'rgba(185, 195, 208, 0.16)';
         mapCtx.fillRect(-mapCanvas.width * 4, -mapCanvas.height * 4, mapCanvas.width * 9, mapCanvas.height * 9);
         const sx = cx + storm.x * scale, sy = cy + storm.y * scale;
-        // Gris claro: tormenta fuerte
         mapCtx.fillStyle = 'rgba(120, 132, 148, 0.34)';
         mapCtx.beginPath(); mapCtx.arc(sx, sy, storm.strongR * scale, 0, Math.PI * 2); mapCtx.fill();
-        // Gris oscuro: ojo de la tormenta
         mapCtx.fillStyle = 'rgba(35, 42, 52, 0.68)';
         mapCtx.beginPath(); mapCtx.arc(sx, sy, storm.eyeR * scale, 0, Math.PI * 2); mapCtx.fill();
         mapCtx.textAlign = "center"; mapCtx.font = `${12 / z}px Arial`; mapCtx.fillText("⛈️", sx, sy + 4 / z);
     }
+    // Todos los puntos del mundo usan sus sprites; el tamaño visual no cambia al hacer zoom.
     ports.forEach(p => {
-        const mx = cx + p.x * scale, my = cy + p.y * scale;
-        mapCtx.fillStyle = { home: "#f1c40f", big: "#e67e22", med: "#ecf0f1", small: "#bdc3c7" }[p.type] || "#ecf0f1";
-        mapCtx.beginPath(); mapCtx.arc(mx, my, 3 / z, 0, Math.PI * 2); mapCtx.fill();
-        mapCtx.fillStyle = "#bdc3c7"; mapCtx.font = `${10 / z}px monospace`; mapCtx.textAlign = "center"; mapCtx.fillText(p.name, mx, my - 6 / z);
+        const mx = cx + p.x * scale, my = cy + p.y * scale, key = PORT_SPR[p.type] || 'portMed';
+        drawMapSprite(mapCtx, key, mx, my, 22 / z, 0, false);
+        mapCtx.fillStyle = "#bdc3c7"; mapCtx.font = `${10 / z}px monospace`; mapCtx.textAlign = "center"; mapCtx.fillText(p.name, mx, my - 15 / z);
     });
+    islands.forEach(i => drawMapSprite(mapCtx, 'island', cx + i.x * scale, cy + i.y * scale, 23 / z));
     treasureSites.forEach(t => {
         const mx = cx + t.x * scale, my = cy + t.y * scale;
-        mapCtx.save();
-        mapCtx.textAlign = "center";
         if (t.active && t.missionLoot) {
-            const pulse = 0.65 + 0.35 * Math.sin(gameTime * 2.5);
-            const rGlow = 18 / z;
+            const pulse = 0.65 + 0.35 * Math.sin(gameTime * 2.5), rGlow = 18 / z;
             const grad = mapCtx.createRadialGradient(mx, my, 2 / z, mx, my, rGlow);
-            grad.addColorStop(0, `rgba(241, 196, 15, ${0.9 * pulse})`);
-            grad.addColorStop(1, 'rgba(241, 196, 15, 0)');
-            mapCtx.fillStyle = grad;
-            mapCtx.beginPath(); mapCtx.arc(mx, my, rGlow, 0, Math.PI * 2); mapCtx.fill();
-            mapCtx.strokeStyle = `rgba(255, 235, 120, ${0.95 * pulse})`;
-            mapCtx.lineWidth = 2 / z;
-            mapCtx.beginPath(); mapCtx.arc(mx, my, 12 / z, 0, Math.PI * 2); mapCtx.stroke();
-            mapCtx.shadowColor = '#f1c40f';
-            mapCtx.shadowBlur = 10;
+            grad.addColorStop(0, `rgba(241, 196, 15, ${0.9 * pulse})`); grad.addColorStop(1, 'rgba(241, 196, 15, 0)');
+            mapCtx.fillStyle = grad; mapCtx.beginPath(); mapCtx.arc(mx, my, rGlow, 0, Math.PI * 2); mapCtx.fill();
         }
-        mapCtx.font = `${(t.active && t.missionLoot ? 19 : 16) / z}px Arial`;
-        mapCtx.fillText("🏝️", mx, my + 5 / z);
-        if (t.active) {
-            mapCtx.fillStyle = t.missionLoot ? "#fff200" : "red";
-            mapCtx.font = `bold ${(t.active && t.missionLoot ? 16 : 14) / z}px Arial`;
-            mapCtx.fillText("X", mx, my + 5 / z);
-        }
-        mapCtx.restore();
+        drawMapSprite(mapCtx, 'island', mx, my, 25 / z);
+        if (t.active) { mapCtx.font = `bold ${14 / z}px Arial`; mapCtx.textAlign = "center"; mapCtx.lineWidth = 2 / z; mapCtx.strokeStyle = 'rgba(0,0,0,0.8)'; mapCtx.strokeText('X', mx, my + 5 / z); mapCtx.fillStyle = t.missionLoot ? '#fff200' : 'red'; mapCtx.fillText('X', mx, my + 5 / z); }
     });
-    wrecks.forEach(w => { if (w.state === 'sinking') return; const mx = cx + w.x * scale, my = cy + w.y * scale; mapCtx.textAlign = "center"; mapCtx.font = `${14 / z}px Arial`; mapCtx.fillText(w.state === 'uninspected' ? "💀" : "⚓", mx, my + 5 / z); });
+    rocks.forEach(r => drawMapSprite(mapCtx, 'rock', cx + r.x * scale, cy + r.y * scale, Math.max(15, r.size * 0.22) / z));
+    wrecks.forEach(w => { if (w.state !== 'sinking') drawMapSprite(mapCtx, 'wreck', cx + w.x * scale, cy + w.y * scale, 17 / z, w.angle || 0, true, w.alpha ?? 1); });
+    enemies.forEach(e => {
+        const mx = cx + e.x * scale, my = cy + e.y * scale;
+        if (e.type === 'kraken') drawMapSprite(mapCtx, 'krakenHead', mx, my, 34 / z);
+        else drawMapSprite(mapCtx, SPR[e.type] || 'shipSmall', mx, my, 19 / z, e.angle || 0, true, e.type === 'ghost' ? 0.8 : 1);
+        if (e.huntTarget) { mapCtx.strokeStyle = 'red'; mapCtx.lineWidth = 2 / z; mapCtx.beginPath(); mapCtx.arc(mx, my, 12 / z, 0, Math.PI * 2); mapCtx.stroke(); }
+    });
     if (rumorMark) { const mx = cx + rumorMark.x * scale, my = cy + rumorMark.y * scale; mapCtx.fillStyle = "red"; mapCtx.font = `bold ${16 / z}px Arial`; mapCtx.textAlign = "center"; mapCtx.fillText("X", mx, my + 5 / z); }
     if (destination) {
         const mx = cx + destination.x * scale, my = cy + destination.y * scale;
-        mapCtx.strokeStyle = "#f1c40f"; mapCtx.lineWidth = 2 / z;
-        mapCtx.beginPath(); mapCtx.arc(mx, my, 9 / z, 0, Math.PI * 2); mapCtx.stroke();
+        mapCtx.strokeStyle = "#f1c40f"; mapCtx.lineWidth = 2 / z; mapCtx.beginPath(); mapCtx.arc(mx, my, 9 / z, 0, Math.PI * 2); mapCtx.stroke();
         mapCtx.textAlign = "center"; mapCtx.font = `${16 / z}px Arial`; mapCtx.fillText("📍", mx, my + 5 / z);
     }
     if (activeMission && activeMission.kind === 'caza') { const t = huntTargetEnemy(); if (t) { const mx = cx + t.x * scale, my = cy + t.y * scale; mapCtx.textAlign = "center"; mapCtx.font = `${16 / z}px Arial`; mapCtx.fillText("🎯", mx, my + 5 / z); } }
@@ -1180,7 +1387,7 @@ function drawFullMap() {
 canvas.addEventListener('pointerdown', e => {
     if (gameState !== STATE.ROAMING) return;
     const r = canvas.getBoundingClientRect();
-    if (e.clientX - r.left > canvas.width - 160 && e.clientY - r.top < 175) openMap();
+    if (e.clientX - r.left > canvas.width - (150 * MINIMAP_SCALE + 22) && e.clientY - r.top < 150 * MINIMAP_SCALE + 30) openMap();
 });
 
 // === UTILIDADES ===
@@ -1226,8 +1433,21 @@ function updateProceduralSpawns() {
     if (gameState !== STATE.ROAMING) return;
     if (hunterCD > 0) hunterCD -= STEP;
     if (ghostCD > 0) ghostCD -= STEP;
+    if (krakenCD > 0) krakenCD -= STEP;
     const hasType = t => enemies.some(e => e.type === t), ang = () => Math.random() * Math.PI * 2;
     const gold = player.inventory.gold;
+    // EL KRAKEN: se invoca navegando en círculos 3 veces (solo si aceptaste el rumor)
+    trackCircles();
+    // Aparición por probabilidad: SOLO cuando coinciden noche+tormenta (5%) o ultratumba+tormenta (20%).
+    // Se tira el dado una sola vez por cada vez que coinciden los dos eventos.
+    if (!krakenActive && krakenCD <= 0 && !hasType('kraken')) {
+        const overlap = (ultratumba && storm) ? 'ultra' : (storm && isNight()) ? 'night' : null;
+        if (!overlap) { krakenOverlapRolled = false; }
+        else if (!krakenOverlapRolled) {
+            krakenOverlapRolled = true;
+            if (Math.random() < (overlap === 'ultra' ? 0.20 : 0.05)) summonKraken();
+        }
+    }
 
     // EL CAZADOR: desde 6000 de oro, probabilidad bajísima que sube muy poco cada 1000
     if (gold >= CFG.hunterGold && hunterCD <= 0 && !hasType('hunter')) {
@@ -1412,6 +1632,19 @@ function triggerSinking(win) {
     const t = battleEnemy.type;
     onShipSunk(battleEnemy);
     if (t === 'ghost') { gold = 10000; rum = 100; maps = 3; msg = "¡FANTASMA HUNDIDO!"; if (battleEnemy.buffed) { gold *= 2; rum *= 2; maps *= 2; msg = "¡FANTASMA DE ULTRATUMBA HUNDIDO!"; } }
+    else if (t === 'kraken') {
+        gold = 25000 + Math.floor(Math.random() * 5000); rum = 50 + Math.floor(Math.random() * 50); maps = 2; msg = "🐙 ¡KRAKEN DERROTADO!";
+        krakenWins++;
+        krakenEventActive = false; // el evento se desactiva al vencerlo (re-invocacion por rumor)
+        if (krakenWins >= 2 && !player.ownedSkins.includes('abismo')) {
+            player.ownedSkins.push('abismo');
+            showMsg("🎨 ¡Nueva skin desbloqueada: Navío del Abismo!", "#2c3e50");
+        }
+        if (!player.ownedSkins.includes('kraken')) {
+            player.ownedSkins.push('kraken');
+            showMsg("🎨 ¡Nueva skin desbloqueada: Azote del Kraken!", "#8e44ad");
+        }
+    }
     else if (t === 'hunter') { gold = 2000; rum = Math.floor(Math.random() * 11) + 10; maps = 1; }
     else if (t === 'big') { gold = 150; rum = Math.floor(Math.random() * 6) + 5; if (Math.random() < 0.1) maps = 1; }
     else if (t === 'med') { gold = 100; rum = Math.floor(Math.random() * 5) + 1; if (Math.random() < 0.05) maps = 1; }
@@ -1427,6 +1660,7 @@ function playerDefeat() {
     const g = player.inventory.gold;
     player.inventory.gold = Math.floor(g / 2); lostGold = g - player.inventory.gold;
     player.upgrades = { sails: 0, hull: 0, cannons: 0, blades: 0, resistance: 0, frontCannon: false, rearCannon: false };
+    player.repairKits = 0; repairKitCD = 0; // los kits se pierden al morir
     player.hp = player.maxHp;
     saveGame(true); sfx('sink'); vibrate(400);
     endBattle(false, false);
@@ -1437,13 +1671,14 @@ function endBattle(win, escaped, whoEscaped, gold = 0, rum = 0, maps = 0, winMsg
     ui.resultScreen.classList.add('visible'); playMusic(null);
     if (lastBattleType === 'ghost') ghostCD = CFG.cooldown;      // enfriamiento de 5 min
     if (lastBattleType === 'hunter') hunterCD = CFG.cooldown;
+    if (lastBattleType === 'kraken') { krakenCD = CFG.cooldown * 3; krakenActive = false; krakenGrabbed = false; krakenEventActive = false; hideKrakenGrab(); } // para re-invocarlo hay que escuchar el rumor otra vez
     lastBattleType = null;
     const title = $('result-title'), loot = $('result-loot'), btn = $('btn-continue');
     if (escaped) { title.innerText = "FIN DEL COMBATE"; title.style.color = "#3498db"; loot.innerHTML = whoEscaped === 'player' ? "HAS ESCAPADO" : "EL ENEMIGO ESCAPÓ"; }
     else if (win) {
         title.innerText = winMsg || "¡VICTORIA!"; title.style.color = "#f1c40f";
         player.inventory.gold += gold; player.inventory.rum += rum;
-        loot.innerHTML = `Botín:<br>💰 ${gold} Oro<br>🍾 ${rum} Ron<br>🗺️ ${maps} Mapas`;
+        loot.innerHTML = `Botín:<br>${uiIcon('oro.png', '💰')} ${gold} Oro<br>${uiIcon('ron.png', '🍾')} ${rum} Ron<br>${uiIcon('mapa-del-tesoro.png', '🗺️')} ${maps} Mapas`;
     } else {
         title.innerText = "¡DERROTA!"; title.style.color = "#c0392b";
         loot.innerHTML = `Barco hundido.<br>Pierdes todas tus mejoras<br>y ${lostGold} de oro.<br>Regresas a tu último puerto.`;
@@ -1457,12 +1692,305 @@ function endBattle(win, escaped, whoEscaped, gold = 0, rum = 0, maps = 0, winMsg
     };
 }
 
+
+// ============ EL KRAKEN ============
+function makeKrakenTentacle(a) {
+    return { a, len: 130 + Math.random() * 60, state: 'idle', t: 0, tx: 0, ty: 0, cool: 60 + Math.random() * 120 };
+}
+function krakenTentacleTip(b, t) {
+    const bx = b.x, by = b.y;
+    if (t.state === 'idle') {
+        const sway = Math.sin(gameTime * 2 + t.a * 3) * 20;
+        return { x: bx + Math.cos(t.a) * (t.len * 0.6) + sway, y: by + Math.sin(t.a) * (t.len * 0.6) };
+    }
+    if (t.state === 'telegraph') {
+        return { x: bx + Math.cos(t.a) * t.len, y: by + Math.sin(t.a) * t.len - 30 };
+    }
+    if (t.state === 'slam' || t.state === 'retract') {
+        return { x: t.tx, y: t.ty };
+    }
+    return { x: bx + Math.cos(t.a) * t.len, y: by + Math.sin(t.a) * t.len };
+}
+function trackCircles() {
+    if (gameState !== STATE.ROAMING) { circleInit = false; return; }
+    if (krakenActive) return; // el enfriamiento ya no bloquea la invocacion intencional por circulos
+    if (!krakenEventActive) return; // hay que aceptar el rumor del Kraken primero
+    if (!circleInit) { circleInit = true; prevPAngle = player.angle; circleStartX = player.gX; circleStartY = player.gY; circleTurn = 0; return; }
+    if (player.speed < 0.5) return; // hay que estar navegando
+    let dA = player.angle - prevPAngle;
+    while (dA > Math.PI) dA -= Math.PI * 2;
+    while (dA < -Math.PI) dA += Math.PI * 2;
+    prevPAngle = player.angle;
+    if (dist(player.gX, player.gY, circleStartX, circleStartY) > 700) {
+        circleStartX = player.gX; circleStartY = player.gY; circleTurn = 0; return;
+    }
+    circleTurn += dA;
+    if (Math.abs(circleTurn) >= Math.PI * 2 * 3) {
+        circleTurn = 0; circleInit = false;
+        summonKraken();
+    }
+}
+function summonKraken() {
+    if (krakenActive || gameState !== STATE.ROAMING) return;
+    krakenActive = true;
+    startKrakenBattle();
+}
+function startKrakenBattle() {
+    resolving = false; lastBattleType = 'kraken';
+    player.savedPosBattle = { x: player.gX, y: player.gY };
+    gameState = STATE.BATTLE;
+    player.gX = 100000; player.gY = 100000; player.angle = 0; player.speed = 0.5;
+    player.isSailing = false; ui.anchorBtn.classList.remove('sailing');
+    ui.actionBtn.style.display = 'none'; currentAction = null;
+    projectiles = []; sinkingEnemy = null;
+    const tentacles = [];
+    for (let i = 0; i < 8; i++) tentacles.push(makeKrakenTentacle(i * Math.PI / 4));
+    battleEnemy = {
+        type: 'kraken', x: 100000, y: 99600, angle: Math.PI,
+        hp: KRAKEN_CFG.p1Hp, maxHp: KRAKEN_CFG.p1Hp, phase: 1, size: 60,
+        speed: 0.28, reload: 9999, noEscape: true, canFlee: false,
+        tentacles, grabStage: 0, resurrect: 0, orbitDir: 1, bounceX: 0, bounceY: 0
+    };
+    enemies = [battleEnemy];
+    ui.fireControls.style.display = 'flex';
+    ui.btnShootF.style.visibility = player.upgrades.frontCannon ? 'visible' : 'hidden';
+    ui.btnShootB.style.visibility = player.upgrades.rearCannon ? 'visible' : 'hidden';
+    showMsg("🐙 ¡EL KRAKEN HA DESPERTADO!", "#8e44ad");
+    playMusic('ghost'); sfx('ghost');
+}
+function krakenCheckPhase(b) {
+    if (!b || b.type !== 'kraken') { triggerSinking(true); return; }
+    if (b.phase === 1 && b.hp <= 0) {
+        b.hp = 1; b.resurrect = 600; b.maxHp = KRAKEN_CFG.p2Hp; // 10 s hundido; la vida se regenera poco a poco
+        sfx('kraken'); // rugido de 10 s durante el hundimiento
+        krakenGrabbed = false; hideKrakenGrab();
+        b.tentacles.forEach(t => { t.state = 'idle'; t.t = 0; });
+        showMsg("🌊 El Kraken se hunde...", "#2c3e50");
+        return;
+    }
+    if (b.phase === 2 && b.hp <= 0) triggerSinking(true);
+}
+function updateKraken(b, dToP) {
+    if (resolving) return;
+    if (b.resurrect > 0) {
+        b.resurrect--;
+        // La vida se regenera poco a poco mientras está hundido
+        b.hp = Math.min(KRAKEN_CFG.p2Hp, b.hp + (KRAKEN_CFG.p2Hp - 1) / 600);
+        if (b.resurrect === 0) {
+            b.phase = 2; b.hp = KRAKEN_CFG.p2Hp; b.maxHp = KRAKEN_CFG.p2Hp; b.speed = 0.45;
+            b.tentacles.forEach(t => { t.state = 'idle'; t.t = 0; t.cool = 30; });
+            showMsg("🐙 ¡EL KRAKEN RESUCITA, MÁS FURIOSO!", "#8e44ad");
+            sfx('ghost');
+        }
+        return;
+    }
+    if (krakenGrabbed) { updateKrakenGrab(b); return; }
+    if (b.phase === 2) checkKrakenGrab(b);
+    const activeCount = b.phase === 1 ? 8 : Math.max(1, Math.ceil(b.hp / 375));
+    b.tentacles.forEach((t, i) => {
+        if (b.phase === 2 && i >= activeCount) { t.state = 'idle'; t.t = 0; return; }
+        updateKrakenTentacle(b, t, dToP);
+    });
+}
+function updateKrakenTentacle(b, t, dToP) {
+    const isP2 = b.phase === 2;
+    const teleTime = isP2 ? 30 : 45, slamTime = 12, retractTime = 30;
+    t.cool--;
+    if (t.state === 'idle') {
+        if (t.cool <= 0 && dToP < 520) {
+            const err = 40;
+            t.tx = player.gX + (Math.random() * err * 2 - err);
+            t.ty = player.gY + (Math.random() * err * 2 - err);
+            t.state = 'telegraph'; t.t = teleTime;
+        }
+    } else if (t.state === 'telegraph') {
+        t.t--;
+        if (t.t <= 0) { t.state = 'slam'; t.t = slamTime; }
+    } else if (t.state === 'slam') {
+        if (t.t === slamTime) {
+            if (dist(player.gX, player.gY, t.tx, t.ty) < 45) {
+                const dmg = isP2 ? KRAKEN_CFG.tentDmg2 : KRAKEN_CFG.tentDmg1;
+                player.hp -= Math.max(1, dmg - player.upgrades.hull);
+                vibrate(200); sfx('hit'); spawnExplosion(t.tx, t.ty, '#8e44ad');
+                if (player.hp <= 0) triggerSinking(false);
+            } else {
+                spawnExplosion(t.tx, t.ty, '#7f8c8d');
+            }
+        }
+        t.t--;
+        if (t.t <= 0) { t.state = 'retract'; t.t = retractTime; }
+    } else if (t.state === 'retract') {
+        t.t--;
+        if (t.t <= 0) { t.state = 'idle'; t.cool = (isP2 ? 40 : 80) + Math.random() * 80; }
+    }
+    // Embestida de tentáculo con Navajas: solo con la proa (parte delantera) mientras el tentáculo está levantado
+    if (t.state === 'telegraph' && (player.upgrades.blades || 0) > 0 && player.speed > 0.2) {
+        const tip = krakenTentacleTip(b, t);
+        if (dist(player.gX, player.gY, tip.x, tip.y) < 40 && playerBowHits(tip.x, tip.y)) {
+            const dmg = KRAKEN_CFG.ramMin + Math.floor(Math.random() * (KRAKEN_CFG.ramMax - KRAKEN_CFG.ramMin));
+            b.hp -= dmg;
+            spawnExplosion(tip.x, tip.y, '#f1c40f'); sfx('hit');
+            t.state = 'retract'; t.t = 20;
+            krakenCheckPhase(b);
+        }
+    }
+}
+function checkKrakenGrab(b) {
+    if (krakenGrabbed || b.resurrect > 0) return;
+    const hp = b.hp;
+    let shouldGrab = false;
+    if (b.grabStage === 0 && hp < 2700) shouldGrab = true;
+    else if (b.grabStage === 1 && hp < 1800 && hp >= 900 && Math.random() < 0.5) shouldGrab = true;
+    else if (b.grabStage === 2 && hp > 750 && Math.random() < 0.02) shouldGrab = true;
+    if (shouldGrab) startKrakenGrab(b);
+}
+function startKrakenGrab(b) {
+    b.grabStage++;
+    krakenGrabbed = true;
+    krakenGrabNeed = Math.max(6, 12 - (player.upgrades.blades || 0) * 2);
+    krakenGrabTaps = 0;
+    krakenGrabTimer = 240;
+    ui.actionBtn.style.display = 'block';
+    ui.actionBtn.innerText = "💪 ¡FORCEJEAR! (0/" + krakenGrabNeed + ")";
+    currentAction = krakenGrabTap;
+    showMsg("🐙 ¡EL KRAKEN TE ATRAPÓ! ¡FORCEJEA!", "#8e44ad");
+    sfx('hit');
+}
+function krakenGrabTap() {
+    if (!krakenGrabbed) return;
+    krakenGrabTaps++;
+    ui.actionBtn.innerText = "💪 ¡FORCEJEAR! (" + krakenGrabTaps + "/" + krakenGrabNeed + ")";
+    if (krakenGrabTaps >= krakenGrabNeed) krakenGrabEnd(true);
+}
+function updateKrakenGrab(b) {
+    krakenGrabTimer--;
+    player.speed = 0;
+    if (krakenGrabTimer <= 0) krakenGrabEnd(false);
+}
+function krakenGrabEnd(win) {
+    const b = battleEnemy;
+    krakenGrabbed = false;
+    hideKrakenGrab();
+    if (!b) return;
+    if (win) {
+        b.hp = Math.max(375, Math.floor((b.hp - 1) / 375) * 375);
+        showMsg("💪 ¡Arrancaste el tentáculo!", "#2ecc71");
+        spawnExplosion(b.x, b.y, '#2ecc71'); sfx('hit');
+        krakenCheckPhase(b);
+    } else {
+        const bite = Math.max(1, KRAKEN_CFG.grabBite - 5 * (player.upgrades.hull || 0));
+        player.hp -= bite;
+        vibrate(400); sfx('hit');
+        const a = Math.atan2(player.gY - b.y, player.gX - b.x);
+        player.gX += Math.cos(a) * 120; player.gY += Math.sin(a) * 120;
+        showMsg("🐙 ¡Mordida del Kraken! -" + bite + " HP", "#c0392b");
+        if (player.hp <= 0) triggerSinking(false);
+    }
+}
+function hideKrakenGrab() {
+    if (ui.actionBtn) ui.actionBtn.style.display = 'none';
+    currentAction = null;
+}
+function drawKraken(b, getScr) {
+    const p = getScr(b.x, b.y);
+    // Rugido (10 s): la cabeza NO se esconde; ruge a la vista, boca abierta
+    if (b.resurrect > 0) {
+        const roarImg = sprites.krakenHeadRoar;
+        if (roarImg && roarImg.complete && roarImg.naturalWidth) {
+            const rw = 210, rh = rw * (roarImg.naturalHeight / roarImg.naturalWidth);
+            ctx.drawImage(roarImg, p.x - rw / 2, p.y - rh / 2, rw, rh);
+        }
+        // Burbujas del rugido
+        for (let i = 0; i < 6; i++) {
+            const bx = p.x + Math.sin(gameTime * 3 + i * 1.3) * 70, by = p.y - ((gameTime * 40 + i * 23) % 90);
+            ctx.fillStyle = 'rgba(255,255,255,0.5)';
+            ctx.beginPath(); ctx.arc(bx, by, 4, 0, Math.PI * 2); ctx.fill();
+        }
+        return;
+    }
+    // Tentáculos: escondidos bajo el agua; solo salen cuando van a atacar
+    b.tentacles.forEach(t => {
+        if (t.state === 'idle') return;
+        const tip = krakenTentacleTip(b, t);
+        const tp = getScr(tip.x, tip.y);
+        // Sprite del tentaculo de Gemini (vertical, punta arriba; morado al
+        // telegrafiar/retirarse, rojo al golpear). Se rota para apuntar a la punta.
+        const tImg = (t.state === 'slam') ? sprites.krakenTentacleRed : sprites.krakenTentacle;
+        if (tImg && tImg.complete && tImg.naturalWidth) {
+            const dx = tp.x - p.x, dy = tp.y - p.y, len = Math.max(30, Math.hypot(dx, dy));
+            const iw = tImg.naturalWidth, ih = tImg.naturalHeight, s = len / ih;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(Math.atan2(dy, dx) + Math.PI / 2);
+            ctx.scale(s, s);
+            ctx.drawImage(tImg, -iw / 2, -ih, iw, ih);
+            ctx.restore();
+        } else {
+            // Respaldo: tentaculo dibujado por codigo
+            let col = '#5d4037';
+            if (t.state === 'telegraph') col = '#8e44ad';
+            if (t.state === 'slam') col = '#e74c3c';
+            ctx.strokeStyle = col; ctx.lineWidth = 11; ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            const midX = (p.x + tp.x) / 2 + Math.sin(gameTime * 2 + t.a) * 15;
+            const midY = (p.y + tp.y) / 2 + Math.cos(gameTime * 2 + t.a) * 15;
+            ctx.quadraticCurveTo(midX, midY, tp.x, tp.y);
+            ctx.stroke();
+        }
+        // Marca del objetivo (telegrafo)
+        if (t.state === 'telegraph') {
+            const mp = getScr(t.tx, t.ty);
+            ctx.fillStyle = 'rgba(142,68,173,0.25)';
+            ctx.beginPath(); ctx.arc(mp.x, mp.y, 38, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(142,68,173,0.8)'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(mp.x, mp.y, 38, 0, Math.PI * 2); ctx.stroke();
+        }
+    });
+    // Cabeza (sprite de Gemini "Emergiendo", con respaldo de dibujo por codigo)
+    const headImg = sprites.krakenHead;
+    if (headImg && headImg.complete && headImg.naturalWidth) {
+        const hw = 175, hh = hw * (headImg.naturalHeight / headImg.naturalWidth);
+        ctx.drawImage(headImg, p.x - hw / 2, p.y - hh / 2, hw, hh);
+    } else {
+        ctx.fillStyle = '#2c3e50';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 42, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#34495e';
+        ctx.beginPath(); ctx.arc(p.x, p.y - 6, 30, 0, Math.PI * 2); ctx.fill();
+        // Ojos rojos
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(p.x - 16, p.y - 12, 8, 0, Math.PI * 2); ctx.arc(p.x + 16, p.y - 12, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e74c3c';
+        ctx.beginPath(); ctx.arc(p.x - 16, p.y - 12, 4, 0, Math.PI * 2); ctx.arc(p.x + 16, p.y - 12, 4, 0, Math.PI * 2); ctx.fill();
+        // Boca
+        ctx.strokeStyle = '#1a252f'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(p.x, p.y + 14, 12, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    }
+}
+function drawKrakenBar(b, W) {
+    const bw = Math.min(W * 0.7, 400), bx = (W - bw) / 2, by = 14;
+    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(bx - 4, by - 4, bw + 8, 24);
+    ctx.fillStyle = '#2c3e50'; ctx.fillRect(bx, by, bw, 14);
+    ctx.fillStyle = b.phase === 1 ? '#8e44ad' : '#c0392b';
+    ctx.fillRect(bx, by, bw * Math.max(0, b.hp / b.maxHp), 14);
+    // Solo el nombre, en grande y con presencia: sin HP ni fase, puro suspenso
+    ctx.font = '900 28px "Arial Black", Impact, "Franklin Gothic Heavy", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.shadowColor = b.phase === 1 ? '#8e44ad' : '#c0392b'; ctx.shadowBlur = 14;
+    ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+    ctx.strokeText('KRAKEN', W / 2, by + 52);
+    ctx.fillStyle = '#fff';
+    ctx.fillText('KRAKEN', W / 2, by + 52);
+    ctx.shadowBlur = 0;
+}
+
 // === PUERTO / ASTILLERO ===
 const portRumPrice = () => currentPort ? (currentPort.type === 'small' ? 8 : currentPort.type === 'big' ? 12 : 10) : 10;
 const portRepairPrice = () => currentPort && currentPort.type === 'small' ? 2 : 1;
+const uiIcon = (file, fb) => `<img src="images/UI/${file}" class="ui-ico" alt="" onerror="this.replaceWith('${fb}')">`;
 function renderPortMenu(screen, msg, col) {
     const U = CFG.upg, lv = player.upgrades;
-    const stats = `<div class="port-stats">💰 ${player.inventory.gold} &nbsp;&nbsp; 🍾 ${player.inventory.rum}</div>`;
+    const stats = `<div class="port-stats">${uiIcon('oro.png', '💰')} ${player.inventory.gold} &nbsp;&nbsp; ${uiIcon('ron.png', '🍾')} ${player.inventory.rum}</div>`;
     const say = def => `<div class="npc-text"${col ? ` style="color:${col}"` : ''}>${msg || def}</div>`;
     const row = (k, icon, name) => lv[k] >= U[k].max
         ? `<div class="port-option" style="opacity:.6"><span>${icon} ${name} (${lv[k]}/${U[k].max})</span><span>MAX</span></div>`
@@ -1476,17 +2004,22 @@ function renderPortMenu(screen, msg, col) {
         : '';
     if (screen === 'main') {
         h += say("") + completeBtn('main') + `<div class="port-option" onclick="talkDialog()"><span>🗣️ Hablar</span></div>
-            <div class="port-option" onclick="rumorDialog()"><span>👂 Escuchar rumores</span><span>100G</span></div>
             <div class="port-option" onclick="renderPortMenu('tavern')"><span>🍺 Taberna</span></div>
             <div class="port-option" onclick="renderPortMenu('shipyard')"><span>🛠️ Astillero</span></div>
             <div class="port-option" onclick="restInPort()"><span>🛌 Descansar (guardar)</span></div>
             <div class="port-option active" onclick="exitPort()"><span>⛵ ZARPAR</span></div>`;
     } else if (screen === 'tavern') {
-        h += say('"¿Una copa?"') + `<div class="port-option" onclick="buyRum()"><span>🥃 Comprar Ron (+5)</span><span>${portRumPrice()}G</span></div>`
-            + (currentPort && currentPort.type === 'big' ? `<div class="port-option" onclick="buyMap()"><span>🗺️ Comprar mapa del tesoro</span><span>1000G</span></div>` : '')
+        h += say('"¿Una copa?"') + `<div class="port-option" onclick="buyRum()"><span>${uiIcon('ron.png', '🥃')} Comprar Ron (+5)</span><span>${portRumPrice()}G</span></div>`
+            + (currentPort && currentPort.type === 'big' ? `<div class="port-option" onclick="buyMap()"><span>${uiIcon('mapa-del-tesoro.png', '🗺️')} Comprar mapa del tesoro</span><span>1000G</span></div>` : '')
+            + `<div class="port-option" onclick="rumorDialog()"><span>👂 Escuchar rumores</span><span>100G</span></div>`
             + `<div class="port-option" onclick="renderPortMenu('missions')"><span>📜 Misiones</span></div>`
-            + `<div class="port-option" onclick="openDiceGame()"><span>🎲 Jugar al dado mentiroso</span></div>`
+            + `<div class="port-option" onclick="renderPortMenu('games')"><span>🎮 Jugar a un juego</span></div>`
             + `<div class="port-option active" onclick="renderPortMenu('main')"><span>🔙 Volver</span></div>`;
+    } else if (screen === 'games') {
+        h += say('"¿Te atreves a apostar en la mesa?"')
+            + `<div class="port-option" onclick="openDiceGame()"><span>🎲 Dado mentiroso</span></div>`
+            + `<div class="port-option" onclick="openCaptainGame()"><span>🃏 La Quilla Baja</span></div>`
+            + `<div class="port-option active" onclick="renderPortMenu('tavern')"><span>🔙 Volver</span></div>`;
     } else if (screen === 'missions') {
         h += say('"¿Trabajo? Mira el tablón."');
         if (activeMission) {
@@ -1501,7 +2034,8 @@ function renderPortMenu(screen, msg, col) {
         const costRep = Math.floor((player.maxHp - player.hp) * portRepairPrice());
         const visibleTotal = SHIP_SKINS.filter(s => !s.secret || player.ownedSkins.includes(s.id)).length;
         h += say('"¿Mejoras?"') + `<div class="port-option" onclick="repairShip()"><span>🔨 Reparar</span><span>${costRep}G</span></div>`
-            + row('sails', '🚩', 'Velas') + row('hull', '🛡️', 'Casco') + row('cannons', '💣', 'Cañón') + row('blades', '🔪', 'Navajas') + row('resistance', '⛓️', 'Resistencia');
+            + `<div class="port-option" onclick="buyRepairKit()"><span>${uiIcon('kit-de-reparacion.png', '🧰')} Kit de reparación (+35 HP)</span><span>200G (x${player.repairKits}/3)</span></div>`
+            + row('sails', '🚩', 'Velas') + row('hull', '🛡️', 'Casco') + row('cannons', '💣', 'Cañón') + row('blades', '🔪', 'Navajas de proa') + row('resistance', '⛓️', 'Resistencia');
         if (!lv.frontCannon) h += `<div class="port-option" onclick="buyWeapon('front')"><span>🔴 Cañón Frontal</span><span>1100G</span></div>`;
         if (!lv.rearCannon) h += `<div class="port-option" onclick="buyWeapon('rear')"><span>⚫ Cañón Trasero</span><span>1100G</span></div>`;
         h += `<div class="port-option" onclick="renderPortMenu('styles')"><span>🎨 Cambiar estilo del barco</span><span>${player.ownedSkins.length}/${visibleTotal}</span></div>`;
@@ -1521,7 +2055,7 @@ function renderPortMenu(screen, msg, col) {
             } else if (owned) {
                 h += `<div class="port-option" style="align-items:center" onclick="equipShipSkin('${s.id}')">${info}<span style="color:#2ecc71">⚓ EQUIPAR</span></div>`;
             } else if (inStock) {
-                h += `<div class="port-option" style="align-items:center" onclick="buyShipSkin('${s.id}')">${info}<span style="color:#f1c40f">💰 ${s.price.toLocaleString('es-MX')}G</span></div>`;
+                h += `<div class="port-option" style="align-items:center" onclick="buyShipSkin('${s.id}')">${info}<span style="color:#f1c40f">${uiIcon('oro.png', '💰')} ${s.price.toLocaleString('es-MX')}G</span></div>`;
             } else {
                 h += `<div class="port-option locked" style="align-items:center" onclick="lockedSkinHint('${s.id}')">${info}<span style="font-size:12px;text-align:right">${getSkinLockLabel(s)}</span></div>`;
             }
@@ -1529,6 +2063,19 @@ function renderPortMenu(screen, msg, col) {
         h += `<div class="port-option active" onclick="renderPortMenu('shipyard')"><span>🔙 Volver</span></div>`;
     }
     ui.portContent.innerHTML = h;
+}
+// Kit de Reparacion: cura 35 HP al instante (cooldown 15 s, max 3)
+function useRepairKit() {
+    if (player.repairKits <= 0 || player.hp >= player.maxHp || repairKitCD > 0) return;
+    player.repairKits--; repairKitCD = 900;
+    player.hp = Math.min(player.maxHp, player.hp + 35);
+    sfx('coin'); showMsg("🧰 ¡Kit usado! +35 HP", "#2ecc71"); saveGame(true);
+}
+function buyRepairKit() {
+    if (player.repairKits >= 3) return renderPortMenu('shipyard', 'Ya llevas el máximo (3 kits)', '#f39c12');
+    if (player.inventory.gold < 200) return renderPortMenu('shipyard', 'Oro insuficiente', '#e74c3c');
+    player.inventory.gold -= 200; player.repairKits++; sfx('coin');
+    renderPortMenu('shipyard', '¡Kit de reparación comprado! (🧰 x' + player.repairKits + ')', '#2ecc71');
 }
 function buyUpgrade(k) {
     const u = CFG.upg[k];
@@ -1630,7 +2177,10 @@ function equipShipSkin(id) {
 function getPlayerSpriteKey() {
     if (player.equippedSkin === 'original' && player.hp < player.maxHp * 0.5 && !(sprites.shipDamaged && sprites.shipDamaged._err)) return 'shipDamaged';
     const s = SHIP_SKINS.find(x => x.id === player.equippedSkin);
-    return s ? s.sprite : 'player';
+    if (!s) return 'player';
+    // Barco animado cuadro por cuadro (como las gaviotas)
+    if (s.id === 'abismo') return 'skin_abismo_f' + (Math.floor(gameTime / 0.6) % 8);   // neblina de arriba para abajo
+    return s.sprite;
 }
 function restInPort() {
     player.savedPos.x = player.gX; player.savedPos.y = player.gY; player.spawnPort = currentPort.name; saveGame(true);
@@ -1645,16 +2195,26 @@ function talkDialog() {
 }
 // Rumores: 100 de oro por escuchar uno; al aceptarlo se marca su ubicacion
 function rumorDialog() {
-    if (player.inventory.gold < 100) return renderPortMenu('main', 'Oro insuficiente (100G)', '#e74c3c');
+    if (player.inventory.gold < 100) return renderPortMenu('tavern', 'Oro insuficiente (100G)', '#e74c3c');
     player.inventory.gold -= 100; sfx('coin');
-    pendingRumor = RUMORS[Math.floor(Math.random() * RUMORS.length)];
+    // El rumor del Kraken es raro (5%): el resto de las veces sale otro rumor
+    let _r;
+    if (Math.random() < 0.05) _r = RUMORS.find(x => x.kraken);
+    else { const _o = RUMORS.filter(x => !x.kraken); _r = _o[Math.floor(Math.random() * _o.length)]; }
+    pendingRumor = _r;
     $('dialog-text').innerText = `"${pendingRumor.text}"`;
     $('btn-dialog-accept').style.display = 'inline-block'; $('dialog-modal').style.display = 'block';
-    renderPortMenu('main');
+    renderPortMenu('tavern');
 }
 function acceptRumor() {
     const r = pendingRumor; pendingRumor = null;
     $('btn-dialog-accept').style.display = 'none'; closeDialog();
+    if (r && r.kraken) {
+        krakenEventActive = true;
+        sfx('ghost');
+        saveGame(true);
+        return;
+    }
     if (!r || !r.loc) return;
     const p = ports.find(q => q.name === r.near);
     if (!p) return;
@@ -1688,6 +2248,7 @@ function inspectWreck(w) {
         const g = Math.floor(Math.random() * 401) + 100, rum = Math.floor(Math.random() * 11) + 5;
         player.inventory.gold += g; player.inventory.rum += rum;
         if (Math.random() < 0.15) { player.mapCount++; showMsg("¡MAPA ENCONTRADO!", "#9b59b6"); }
+        if (player.repairKits < 3 && Math.random() < 0.15) { player.repairKits++; showMsg("🧰 ¡KIT DE REPARACIÓN ENCONTRADO!", "#2ecc71"); }
         showMsg(`+${g} ORO / +${rum} RON`, "#f1c40f"); sfx('coin');
     } else {
         showMsg("Solo madera podrida... no hay nada útil.", "#bdc3c7");
@@ -1768,6 +2329,17 @@ function update() {
         playDayNightMusic();
     }
     gameTime += 0.05;
+    if (repairKitCD > 0) repairKitCD--;
+    // Boton del kit: solo con kits y vida por debajo del maximo (navegando o en batalla)
+    if (ui.repairKitBtn) {
+        const showKit = player.repairKits > 0 && player.hp < player.maxHp && (gameState === STATE.ROAMING || gameState === STATE.BATTLE);
+        ui.repairKitBtn.style.display = showKit ? 'inline-flex' : 'none';
+        if (showKit) {
+            const kt = $('repair-kit-txt');
+            if (kt) kt.innerText = repairKitCD > 0 ? `x${player.repairKits} (${Math.ceil(repairKitCD / 60)}s)` : `x${player.repairKits}`;
+            ui.repairKitBtn.classList.toggle('cooling', repairKitCD > 0);
+        }
+    }
     updateProceduralSpawns();
     updateStorm();
     updateBounty();
@@ -2062,7 +2634,7 @@ function update() {
                         vibrate(100); sfx('hit');
                         spawnExplosion((player.gX + e.x) * 0.5, (player.gY + e.y) * 0.5, '#e67e22');
                         player.hp -= Math.max(0, 10 - 2 * (player.upgrades.resistance || 0));
-                        e.hp -= 10 + 10 * (player.upgrades.blades || 0);
+                        e.hp -= 7 + (playerBowHits(e.x, e.y) ? 7 * (player.upgrades.blades || 0) : 0);
                         if (e.hp <= 0) { sinkShipRoaming(e, true); return; }
                         if (player.hp <= 0 && !resolving) {
                             resolving = true; gameState = STATE.SINKING;
@@ -2094,9 +2666,22 @@ function update() {
         }
     } else if (gameState === STATE.BATTLE && battleEnemy) {
         const b = battleEnemy, dToP = dist(player.gX, player.gY, b.x, b.y);
+        if (b.type === 'kraken') updateKraken(b, dToP);
         if (!b.orbitDir) b.orbitDir = 1;
+        const krakenRegen = (b.type === 'kraken' && b.resurrect > 0);
+        if (krakenRegen) {
+            b.bounceX = 0; b.bounceY = 0;
+            if (dToP < 58) {
+                const a = dToP > 0.001 ? Math.atan2(b.y - player.gY, b.x - player.gX) : 0;
+                const overlap = 58 - dToP + 12;
+                player.gX -= Math.cos(a) * overlap; player.gY -= Math.sin(a) * overlap;
+                player.bounceX = -Math.cos(a) * 3.8; player.bounceY = -Math.sin(a) * 3.8;
+                player.speed = -0.5;
+            }
+        } else {
         if (dToP < 58) {
-            vibrate(100); sfx('hit'); player.hp -= Math.max(0, 10 - 2 * (player.upgrades.resistance || 0)); b.hp -= 10 + 10 * (player.upgrades.blades || 0);
+            const ramBaseDmg = b.type === 'kraken' ? (b.phase === 2 ? 15 : 12) : 10;
+            vibrate(100); sfx('hit'); player.hp -= Math.max(0, ramBaseDmg - 2 * (player.upgrades.resistance || 0)); b.hp -= 7 + (playerBowHits(b.x, b.y) ? 7 * (player.upgrades.blades || 0) : 0);
             const a = dToP > 0.001 ? Math.atan2(b.y - player.gY, b.x - player.gX) : 0;
             const overlap = 58 - dToP + 12;
             player.gX -= Math.cos(a) * (overlap * 0.5); player.gY -= Math.sin(a) * (overlap * 0.5);
@@ -2105,7 +2690,7 @@ function update() {
             b.bounceX = Math.cos(a) * 3.8; b.bounceY = Math.sin(a) * 3.8;
             player.speed = -0.5;
             b.angle += b.orbitDir * 0.35;
-            if (player.hp <= 0) triggerSinking(false); else if (b.hp <= 0) triggerSinking(true);
+            if (player.hp <= 0) triggerSinking(false); else if (b.hp <= 0) { if (b.type === 'kraken') krakenCheckPhase(b); else triggerSinking(true); }
             if (resolving) return;
         }
         // Escapar: el Fantasma no deja escapar; el Cazador solo si sales de su radar; el resto a 900
@@ -2115,7 +2700,7 @@ function update() {
             const enemyEscaped = (b.type === 'normal' && b.hp < b.maxHp * 0.5) || (b.type === 'med' && b.hp < b.maxHp * 0.3);
             endBattle(false, true, enemyEscaped ? 'enemy' : 'player'); return;
         }
-        const eBase = b.noEscape ? Math.max(b.speed, maxSpeed() + 0.25) : b.speed;
+        const eBase = b.type === 'kraken' ? (maxSpeed() + 0.25) * (b.phase === 1 ? 1.10 : 1.22) : (b.noEscape ? Math.max(b.speed, maxSpeed() + 0.25) : b.speed);
         let eSpd = eBase * Math.max(0.4, b.hp / b.maxHp);
         // IA de batalla: cada tipo se comporta distinto
         const toP = Math.atan2(-(player.gX - b.x), player.gY - b.y) + Math.PI; // rumbo hacia el jugador
@@ -2145,7 +2730,7 @@ function update() {
             if (Math.hypot(b.bounceX, b.bounceY) < 0.05) b.bounceX = b.bounceY = 0;
         }
 
-        if (b.reload-- <= 0 && dToP < 400) {
+        if (b.type !== 'kraken' && b.reload-- <= 0 && dToP < 400) {
             const dx = player.gX - b.x, dy = player.gY - b.y;
             const side = dx * Math.cos(b.angle) + dy * Math.sin(b.angle), fwd = dx * Math.sin(b.angle) - dy * Math.cos(b.angle);
             let shot = false;
@@ -2153,6 +2738,7 @@ function update() {
             if (b.type === 'big' || b.type === 'hunter' || b.type === 'ghost') { if (fwd > 50) sh(0, 7); else if (fwd < -50) sh(Math.PI, 7); }
             if (side > 50) sh(1.57, 6.5); else if (side < -50) sh(-1.57, 6.5);
             if (shot) { b.reload = 60 + Math.random() * 40; sfx('cannon'); }
+        }
         }
     }
 
@@ -2166,9 +2752,16 @@ function update() {
                 else if (!resolving) { resolving = true; gameState = STATE.SINKING; showMsg("¡HUNDIDO EN COMBATE!", "#c0392b"); setTimeout(playerDefeat, 2000); }
             }
         }
-        if (!p.hostile && !p.npc && battleEnemy && dist(p.x, p.y, battleEnemy.x, battleEnemy.y) < 25) {
-            battleEnemy.hp -= 10 + player.upgrades.cannons; p.life = 0;
-            spawnExplosion(p.x, p.y, '#7f8c8d'); sfx('hit'); if (battleEnemy.hp <= 0) triggerSinking(true);
+        if (!p.hostile && !p.npc && battleEnemy) {
+            const hitR = battleEnemy.type === 'kraken' ? KRAKEN_CFG.headR : 25;
+            if (dist(p.x, p.y, battleEnemy.x, battleEnemy.y) < hitR) {
+                if (battleEnemy.type === 'kraken' && battleEnemy.resurrect > 0) { p.life = 0; }
+                else {
+                    battleEnemy.hp -= 10 + player.upgrades.cannons; p.life = 0;
+                    spawnExplosion(p.x, p.y, '#7f8c8d'); sfx('hit');
+                    if (battleEnemy.hp <= 0) { if (battleEnemy.type === 'kraken') krakenCheckPhase(battleEnemy); else triggerSinking(true); }
+                }
+            }
         }
         if (!p.hostile && !p.npc && gameState === STATE.ROAMING) {
             for (const e of enemies) {
@@ -2228,10 +2821,21 @@ function drawSprite(key, x, y, size, angle, alpha = 1, isStatic = false, fb = '#
     ctx.restore();
 }
 const FB = { shipSmall: '#ecf0f1', shipMed: '#ecf0f1', shipBig: '#ecf0f1', ghost: '#2ecc71', hunter: '#2c3e50', player: '#f1c40f', rock: '#7f8c8d', island: '#27ae60', portHome: '#d4ac0d', portSmall: '#a67c52', portMed: '#8e6b3e', portBig: '#7d6608', gull: '#ecf0f1', wreck: '#8e6b3e' };
+function drawHudIcon(key, x, y, size, fb) {
+    const img = sprites[key];
+    if (img && img.complete && img.naturalWidth > 0) { ctx.drawImage(img, x, y, size, size); return true; }
+    ctx.fillText(fb, x, y + size - 3);
+    return false;
+}
 function draw() {
     const cx = CX(), cy = CY(), W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    const getScr = (gx, gy) => ({ x: gx - player.gX + cx, y: gy - player.gY + cy });
+    // Temblor de camara durante el rugido del Kraken (hundimiento y regeneracion)
+    const _kr = (gameState === STATE.BATTLE && battleEnemy && battleEnemy.type === 'kraken' && battleEnemy.resurrect > 0) ? battleEnemy.resurrect : 0;
+    const _mag = _kr > 0 ? 3 + 5 * (1 - _kr / 600) : 0;
+    const _shX = _mag ? (Math.random() - 0.5) * 2 * _mag : 0;
+    const _shY = _mag ? (Math.random() - 0.5) * 2 * _mag : 0;
+    const getScr = (gx, gy) => ({ x: gx - player.gX + cx + _shX, y: gy - player.gY + cy + _shY });
     const vis = (p, r) => p.x > -r && p.x < W + r && p.y > -r && p.y < H + r;
     waves.forEach(w => {
         const sway = Math.sin(gameTime * 0.1 + w.offset) * 20;
@@ -2245,20 +2849,41 @@ function draw() {
     rocks.forEach(r => { const p = getScr(r.x, r.y); if (vis(p, 120)) drawSprite('rock', p.x, p.y, r.size * 2, 0, 1, true, FB.rock); });
     enemies.forEach(e => {
         if (isNaN(e.x)) return;
-        const p = getScr(e.x, e.y), k = SPR[e.type] || 'shipSmall';
+        const p = getScr(e.x, e.y);
+        if (e.type === 'kraken') { drawKraken(e, getScr); return; }
+        const k = SPR[e.type] || 'shipSmall';
         drawSprite(k, p.x, p.y, e.size * 3, e.angle, 1, false, FB[k]);
         if (gameState === STATE.BATTLE) { ctx.fillStyle = "black"; ctx.fillRect(p.x - 20, p.y - 40, 40, 5); ctx.fillStyle = "red"; ctx.fillRect(p.x - 20, p.y - 40, 40 * Math.max(0, e.hp / e.maxHp), 5); }
     });
-    if (sinkingEnemy) { const s = sinkingEnemy, p = getScr(s.x, s.y), k = SPR[s.type] || 'shipMed'; drawSprite(k, p.x, p.y, s.size * 3 * s.scale, s.angle, s.alpha, false, FB[k]); }
+    if (gameState === STATE.BATTLE && battleEnemy && battleEnemy.type === 'kraken') drawKrakenBar(battleEnemy, W);
+    if (sinkingEnemy) { const s = sinkingEnemy, p = getScr(s.x, s.y);
+        if (s.type === 'kraken' && sprites.krakenHeadDead && sprites.krakenHeadDead.complete && sprites.krakenHeadDead.naturalWidth) {
+            const dw = 200 * s.scale, dh = dw * (sprites.krakenHeadDead.naturalHeight / sprites.krakenHeadDead.naturalWidth);
+            ctx.save(); ctx.globalAlpha = s.alpha; ctx.translate(p.x, p.y); ctx.rotate(s.angle);
+            ctx.drawImage(sprites.krakenHeadDead, -dw / 2, -dh / 2, dw, dh); ctx.restore();
+        } else { const k = SPR[s.type] || 'shipMed'; drawSprite(k, p.x, p.y, s.size * 3 * s.scale, s.angle, s.alpha, false, FB[k]); } }
     roamingSinkingShips.forEach(s => { const p = getScr(s.x, s.y), k = SPR[s.type] || 'shipMed'; if (vis(p, 200)) drawSprite(k, p.x, p.y, s.size * 3 * s.scale, s.angle, s.alpha, false, FB[k]); });
     wakeParticles.forEach(p => { const pos = getScr(p.x, p.y); ctx.fillStyle = `rgba(255,255,255,${p.life})`; ctx.fillRect(pos.x, pos.y, p.size, p.size); });
     explosions.forEach(e => { const p = getScr(e.x, e.y); ctx.fillStyle = e.color; ctx.fillRect(p.x, p.y, e.size, e.size); });
     projectiles.forEach(p => {
         const pos = getScr(p.x, p.y);
-        ctx.fillStyle = p.hostile ? '#e74c3c' : '#f1c40f'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(pos.x, pos.y, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        const cbImg = sprites.uiCannonball;
+        if (cbImg && cbImg.complete && cbImg.naturalWidth > 0) {
+            ctx.save();
+            ctx.translate(pos.x, pos.y);
+            ctx.rotate(Math.atan2(p.vy, p.vx));
+            if (p.hostile) ctx.filter = 'hue-rotate(-40deg) saturate(1.8) brightness(0.95)';
+            ctx.drawImage(cbImg, -10, -10, 20, 20);
+            ctx.restore();
+        } else {
+            ctx.fillStyle = p.hostile ? '#e74c3c' : '#f1c40f'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(pos.x, pos.y, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
     });
-    if (gameState !== STATE.MENU) drawSprite(getPlayerSpriteKey(), cx, cy, 65, player.angle, 1, false, FB.player);
+    if (gameState !== STATE.MENU) {
+        const pSize = (player.equippedSkin === 'kraken' || player.equippedSkin === 'abismo') ? 76 : 65;
+        drawSprite(getPlayerSpriteKey(), cx, cy, pSize, player.angle, 1, false, FB.player);
+    }
 
     // Noche
     const dk = darkness();
@@ -2330,17 +2955,33 @@ function draw() {
         ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(10, 10, 154, 12);
         ctx.fillStyle = '#e74c3c'; ctx.fillRect(12, 12, 150 * Math.max(0, player.hp / player.maxHp), 8);
         ctx.textAlign = 'left'; ctx.font = 'bold 16px sans-serif';
-        ctx.fillStyle = '#f1c40f'; ctx.fillText(`💰 ${player.inventory.gold}`, 10, 45);
-        ctx.fillStyle = player.inventory.rum <= 0 ? '#e74c3c' : '#e67e22'; ctx.fillText(`🍾 ${player.inventory.rum}`, 100, 45);
-        if (ultratumba) { ctx.fillStyle = 'rgba(46,204,113,0.6)'; ctx.beginPath(); ctx.arc(78, 64, 15, 0, Math.PI * 2); ctx.fill(); }
-        ctx.fillStyle = 'white'; ctx.fillText(`🗺️ ${player.mapCount}`, 10, 70); ctx.fillText(isNight() ? '🌙' : '☀️', 70, 70);
+        const goldStr = String(player.inventory.gold);
+        ctx.fillStyle = '#f1c40f';
+        drawHudIcon('uiGold', 10, 27, 20, '💰');
+        ctx.fillText(goldStr, 34, 43);
+        const rumX = Math.max(98, 34 + ctx.measureText(goldStr).width + 14);
+        ctx.fillStyle = player.inventory.rum <= 0 ? '#e74c3c' : '#e67e22';
+        drawHudIcon('uiRum', rumX, 27, 20, '🍾');
+        ctx.fillText(String(player.inventory.rum), rumX + 24, 43);
+        ctx.fillStyle = 'white';
+        drawHudIcon('uiMap', 10, 52, 20, '🗺️');
+        ctx.fillText(String(player.mapCount), 34, 68);
+        if (ultratumba) {
+            if (!drawHudIcon('uiUltratumba', 68, 50, 24, '🌙')) {
+                ctx.fillStyle = 'rgba(46,204,113,0.6)'; ctx.beginPath(); ctx.arc(78, 64, 15, 0, Math.PI * 2); ctx.fill();
+            }
+        } else if (isNight()) {
+            drawHudIcon('uiNight', 68, 50, 24, '🌙');
+        } else {
+            drawHudIcon('uiDay', 68, 50, 24, '☀️');
+        }
 
-        const ms = 150, m = 10, mid = ms / 2, mapRange = 2600, scale = mid / mapRange * 0.93;   // radar con zoom: muestra 2600 m para que barcos e islas entren por el borde
-        ctx.save(); ctx.translate(W - ms - m, m);
+        const ms = 150, MM = MINIMAP_SCALE, msv = ms * MM, m = 10, mid = ms / 2, mapRange = 2600, scale = mid / mapRange * 0.93;   // radar con zoom: muestra 2600 m para que barcos e islas entren por el borde
+        ctx.save(); ctx.translate(W - msv - m, m); ctx.scale(MM, MM);
         // Minimapa redondo: todo queda recortado dentro del círculo
         ctx.beginPath(); ctx.arc(mid, mid, mid, 0, Math.PI * 2); ctx.clip();
         ctx.fillStyle = 'rgba(10,30,50,0.7)'; ctx.fillRect(0, 0, ms, ms);
-        if (sprites.minimap.complete && sprites.minimap.naturalWidth > 0) ctx.drawImage(sprites.minimap, 0, 0, ms, ms);
+        if (sprites.minimap && sprites.minimap.complete && sprites.minimap.naturalWidth > 0) ctx.drawImage(sprites.minimap, 0, 0, ms, ms);   // textura del minimapa
         // Zonas de tormenta en el radar: gris más claro (lejos), gris claro (tormenta fuerte), gris oscuro (ojo)
         if (storm) {
             const dx = (storm.x - player.gX) * scale, dy = (storm.y - player.gY) * scale;
@@ -2352,7 +2993,7 @@ function draw() {
             if (Math.hypot(dx, dy) < mid - 12) { ctx.fillStyle = 'white'; ctx.font = '10px Arial'; ctx.fillText('⛈️', mid + dx - 5, mid + dy + 4); }
         }
         const inMap = (dx, dy) => Math.hypot(dx, dy) < mid - 12;
-        ports.forEach(p => { const dx = (p.x - player.gX) * scale, dy = (p.y - player.gY) * scale; if (inMap(dx, dy)) { ctx.fillStyle = "black"; ctx.font = "italic bold 8px serif"; ctx.textAlign = "center"; ctx.fillText(p.name, mid + dx, mid + dy - 8); ctx.font = "12px Arial"; ctx.fillText("⚓", mid + dx, mid + dy + 5); } });
+        ports.forEach(p => { const dx = (p.x - player.gX) * scale, dy = (p.y - player.gY) * scale; if (inMap(dx, dy)) { const key = PORT_SPR[p.type] || 'portMed'; drawMapSprite(ctx, key, mid + dx, mid + dy, 15); ctx.fillStyle = "black"; ctx.font = "italic bold 8px serif"; ctx.textAlign = "center"; ctx.fillText(p.name, mid + dx, mid + dy - 10); } });
         treasureSites.forEach(t => {
             const dx = (t.x - player.gX) * scale, dy = (t.y - player.gY) * scale;
             if (!inMap(dx, dy)) return;
@@ -2371,36 +3012,32 @@ function draw() {
                 ctx.shadowColor = '#f1c40f';
                 ctx.shadowBlur = 8;
             }
-            ctx.font = t.active && t.missionLoot ? "12px Arial" : "10px Arial";
-            ctx.fillText("🏝️", mid + dx, mid + dy + 4);
+            drawMapSprite(ctx, 'island', mid + dx, mid + dy, t.missionLoot ? 18 : 16);
             if (t.active) {
-                ctx.fillStyle = t.missionLoot ? "#fff200" : "red";
-                ctx.font = t.missionLoot ? "bold 10px Arial" : "bold 8px Arial";
-                ctx.fillText("X", mid + dx, mid + dy + 3);
+                ctx.font = t.missionLoot ? "bold 11px Arial" : "bold 10px Arial";
+                ctx.lineWidth = 2; ctx.strokeStyle = "rgba(0,0,0,0.75)"; ctx.strokeText("X", mid + dx, mid + dy + 4);
+                ctx.fillStyle = t.missionLoot ? "#fff200" : "red"; ctx.fillText("X", mid + dx, mid + dy + 4);
             }
             ctx.restore();
         });
-        wrecks.forEach(w => { if (w.state === 'sinking') return; const dx = (w.x - player.gX) * scale, dy = (w.y - player.gY) * scale; if (inMap(dx, dy)) { ctx.font = "10px Arial"; ctx.fillText(w.state === 'uninspected' ? "💀" : "⚓", mid + dx - 5, mid + dy + 4); } });
+        wrecks.forEach(w => { if (w.state === 'sinking') return; const dx = (w.x - player.gX) * scale, dy = (w.y - player.gY) * scale; if (inMap(dx, dy)) { const wi = sprites.wreck; if (wi && wi.complete && wi.naturalWidth > 0) { ctx.save(); ctx.translate(mid + dx, mid + dy); ctx.rotate(w.angle || 0); ctx.globalAlpha = w.alpha ?? 1; ctx.drawImage(wi, -8, -8, 16, 16); ctx.restore(); } else { ctx.font = "10px Arial"; ctx.fillText(w.state === 'uninspected' ? "💀" : "⚓", mid + dx - 5, mid + dy + 4); } } });
         if (rumorMark) { const dx = (rumorMark.x - player.gX) * scale, dy = (rumorMark.y - player.gY) * scale; if (inMap(dx, dy)) { ctx.fillStyle = "red"; ctx.font = "bold 12px Arial"; ctx.fillText("X", mid + dx - 4, mid + dy + 4); } }
-        islands.forEach(i => { const dx = (i.x - player.gX) * scale, dy = (i.y - player.gY) * scale; if (inMap(dx, dy)) { ctx.font = "10px Arial"; ctx.fillText("🏝️", mid + dx - 4, mid + dy + 4); } });
+        islands.forEach(i => { const dx = (i.x - player.gX) * scale, dy = (i.y - player.gY) * scale; if (inMap(dx, dy)) drawMapSprite(ctx, 'island', mid + dx, mid + dy, 16); });
+        rocks.forEach(r => { const dx = (r.x - player.gX) * scale, dy = (r.y - player.gY) * scale; if (inMap(dx, dy)) drawMapSprite(ctx, 'rock', mid + dx, mid + dy, 13); });
         enemies.forEach(e => {
             const dx = (e.x - player.gX) * scale, dy = (e.y - player.gY) * scale; if (!inMap(dx, dy)) return;
-            const img = sprites[SPR[e.type] || 'shipSmall'], sz = 16;
-            ctx.save(); ctx.translate(mid + dx, mid + dy); ctx.rotate(e.angle + Math.PI);
-            if (e.type === 'ghost') ctx.globalAlpha = (Math.floor(gameTime * 10) % 2 === 0) ? 1 : 0.3;
-            if (img && img.complete && img.naturalWidth > 0) ctx.drawImage(img, -sz / 2, -sz / 2, sz, sz);
-            else { ctx.fillStyle = "#e74c3c"; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill(); }
-            ctx.restore();
+            if (e.type === 'kraken') drawMapSprite(ctx, 'krakenHead', mid + dx, mid + dy, 21);
+            else drawMapSprite(ctx, SPR[e.type] || 'shipSmall', mid + dx, mid + dy, 16, e.angle || 0, true, e.type === 'ghost' && (Math.floor(gameTime * 10) % 2 !== 0) ? 0.3 : 1);
             if (e.huntTarget) { ctx.strokeStyle = 'red'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mid + dx, mid + dy, 12, 0, Math.PI * 2); ctx.stroke(); ctx.font = '10px Arial'; ctx.fillText('🎯', mid + dx - 5, mid + dy - 14); }
         });
         drawTriangle(ctx, mid, mid, 6, player.angle);
         ctx.restore();
         // Borde redondo del minimapa
-        ctx.save(); ctx.translate(W - ms - m, m);
+        ctx.save(); ctx.translate(W - msv - m, m); ctx.scale(MM, MM);
         ctx.strokeStyle = '#f1c40f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mid, mid, mid - 1, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
         ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.strokeStyle = "black"; ctx.lineWidth = 3; ctx.fillStyle = "white";
-        ctx.strokeText("⏸ toca = pausa", W - ms - m + mid, m + ms + 12); ctx.fillText("⏸ toca = pausa", W - ms - m + mid, m + ms + 12);
+        ctx.strokeText("⏸ toca = pausa", W - msv - m + msv / 2, m + msv + 12); ctx.fillText("⏸ toca = pausa", W - msv - m + msv / 2, m + msv + 12);
     }
     // Destino: flecha en el borde de la pantalla + metros que faltan
     if (destination && gameState === STATE.ROAMING) {
@@ -2417,12 +3054,21 @@ function draw() {
             const dx = dp.x - cx, dy = dp.y - cy;
             const tx = Math.min((W / 2 - 80) / Math.max(1, Math.abs(dx)), (H / 2 - 80) / Math.max(1, Math.abs(dy)));
             let ax = cx + dx * tx, ay = cy + dy * tx;
-            if (ax > W - 175 && ay < 190) ax = W - 185; // no tapar el minimapa
+            if (ax > W - (150 * MINIMAP_SCALE + 25) && ay < 150 * MINIMAP_SCALE + 40) ax = W - (150 * MINIMAP_SCALE + 35); // no tapar el minimapa
             if (ay > H - 160) ay = H - 170; // no tapar los controles
             const aa = Math.atan2(dx, -dy);
-            ctx.save(); ctx.translate(ax, ay); ctx.rotate(aa);
-            ctx.fillStyle = "#f1c40f"; ctx.strokeStyle = "#000"; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(13, 12); ctx.lineTo(-13, 12); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+            const arrowImg = sprites.uiArrow;
+            ctx.save(); ctx.translate(ax, ay);
+            if (arrowImg && arrowImg.complete && arrowImg.naturalWidth > 0) {
+                // flecha.png apunta por defecto arriba a la derecha (↗️ = +45°), se resta PI/4 para alinear con aa (0 = arriba)
+                ctx.rotate(aa - Math.PI / 4);
+                ctx.drawImage(arrowImg, -18, -18, 36, 36);
+            } else {
+                ctx.rotate(aa);
+                ctx.fillStyle = "#f1c40f"; ctx.strokeStyle = "#000"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(13, 12); ctx.lineTo(-13, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+            ctx.restore();
             const ty = ay > H - 110 ? ay - 26 : ay + 28;
             ctx.strokeText(fmtDist(dD), ax, ty); ctx.fillText(fmtDist(dD), ax, ty);
         }
@@ -2539,19 +3185,19 @@ function confirmDiceSurrender() {
 function getPortBets() {
     if (currentPort && currentPort.name === 'Desesperanza') {
         return [
-            { type: 'gold', amount: 1, label: '💰 1 Oro' },
-            { type: 'gold', amount: 5, label: '💰 5 Oro' },
-            { type: 'gold', amount: 10, label: '💰 10 Oro' },
-            { type: 'rum', amount: 10, label: '🍾 10 Ron' }
+            { type: 'gold', amount: 1, label: `${uiIcon('oro.png', '💰')} 1 Oro` },
+            { type: 'gold', amount: 5, label: `${uiIcon('oro.png', '💰')} 5 Oro` },
+            { type: 'gold', amount: 10, label: `${uiIcon('oro.png', '💰')} 10 Oro` },
+            { type: 'rum', amount: 10, label: `${uiIcon('ron.png', '🍾')} 10 Ron` }
         ];
     }
     return [
-        { type: 'gold', amount: 100, label: '💰 100 Oro' },
-        { type: 'gold', amount: 200, label: '💰 200 Oro' },
-        { type: 'gold', amount: 500, label: '💰 500 Oro' },
-        { type: 'gold', amount: 1000, label: '💰 1.000 Oro' },
-        { type: 'gold', amount: 5000, label: '💰 5.000 Oro' },
-        { type: 'gold', amount: 10000, label: '💰 10.000 Oro' }
+        { type: 'gold', amount: 100, label: `${uiIcon('oro.png', '💰')} 100 Oro` },
+        { type: 'gold', amount: 200, label: `${uiIcon('oro.png', '💰')} 200 Oro` },
+        { type: 'gold', amount: 500, label: `${uiIcon('oro.png', '💰')} 500 Oro` },
+        { type: 'gold', amount: 1000, label: `${uiIcon('oro.png', '💰')} 1.000 Oro` },
+        { type: 'gold', amount: 5000, label: `${uiIcon('oro.png', '💰')} 5.000 Oro` },
+        { type: 'gold', amount: 10000, label: `${uiIcon('oro.png', '💰')} 10.000 Oro` }
     ];
 }
 function canAffordBet(b) {
@@ -2824,8 +3470,8 @@ function renderDiceScreen() {
     const board = $('dice-board');
     if (!hud || !board) return;
 
-    const potTxt = diceGame.bet ? ` &nbsp;|&nbsp; 🏆 Premio: ${diceGame.bet.amount * 2}${diceGame.bet.type === 'rum' ? ' 🍾' : 'G'}` : '';
-    hud.innerHTML = `<span>💰 ${player.inventory.gold}</span><span>🍾 ${player.inventory.rum}</span><span style="color:#f1c40f">${potTxt}</span>`;
+    const potTxt = diceGame.bet ? ` &nbsp;|&nbsp; 🏆 Premio: ${diceGame.bet.amount * 2} ${diceGame.bet.type === 'rum' ? uiIcon('ron.png', '🍾') : 'G'}` : '';
+    hud.innerHTML = `<span>${uiIcon('oro.png', '💰')} ${player.inventory.gold}</span><span>${uiIcon('ron.png', '🍾')} ${player.inventory.rum}</span><span style="color:#f1c40f">${potTxt}</span>`;
 
     if (diceGame.phase === 'bet') {
         const bets = getPortBets();
@@ -2848,7 +3494,7 @@ function renderDiceScreen() {
 
     if (diceGame.phase === 'gameover' && diceGame.winSummary) {
         const s = diceGame.winSummary;
-        const unit = s.type === 'rum' ? '🍾 de Ron' : '💰 de Oro';
+        const unit = s.type === 'rum' ? `${uiIcon('ron.png', '🍾')} de Ron` : `${uiIcon('oro.png', '💰')} de Oro`;
         let rumorBlock = '';
         if (s.won && s.rumor) {
             rumorBlock = `<div style="background:rgba(0,0,0,.6);border:2px solid #f1c40f;border-radius:8px;padding:10px;margin:10px auto;max-width:480px;font-size:13px;color:#f9e79f">
@@ -2949,6 +3595,1105 @@ function renderDiceScreen() {
         </div>`;
 }
 
+
+// === MINIJUEGO: LA QUILLA BAJA (REGLAS EXACTAS CHACHI CHIMPANCÉ - 3 JUGADORES) ===
+const captainColors = [
+    { id: 'black',  name: 'NEGRO',  suit: '♠', color: '#24272c', text: '#fff',    valColor: '#1c140d' },
+    { id: 'white',  name: 'BLANCO', suit: '♢', color: '#ede6d6', text: '#1c140d', valColor: '#5d4e37' },
+    { id: 'gray',   name: 'GRIS',   suit: '♣', color: '#6c757d', text: '#fff',    valColor: '#495057' },
+    { id: 'red',    name: 'ROJO',   suit: '♥', color: '#a93226', text: '#fff',    valColor: '#922b21' },
+    { id: 'blue',   name: 'AZUL',   suit: '⚓', color: '#2471a3', text: '#fff',    valColor: '#1b4f72' },
+    { id: 'purple', name: 'MORADO', suit: '☠', color: '#713b83', text: '#fff',    valColor: '#512e5f' }
+];
+const captainTokens = [
+    { id: 'gold',   label: 'Oro',    icon: '🪙' },
+    { id: 'silver', label: 'Plata',  icon: '🥈' },
+    { id: 'bronze', label: 'Bronce', icon: '🥉' }
+];
+const captainNames = ['TÚ', 'Barbanegra', 'La Viuda'];
+
+let captainGame = {
+    active: false,
+    phase: 'betSelect', // 'betSelect' | 'initBet' | 'turn' | 'roundEnd' | 'over'
+    turnStep: 'bet',    // 'bet' (Paso 1: apostar 1 moneda) | 'play' (Paso 2: jugar 1 carta)
+    bet: null,
+    round: 1,
+    turn: 0,
+    initBetsDone: 0,
+    deck: [],
+    players: [],
+    colors: [],
+    selectedSpecialIdx: null,
+    elimCandidateId: null,
+    message: '',
+    winners: [],
+    winSummary: null,
+    timers: [],
+    busy: false
+};
+
+function clearCaptainTimers() {
+    if (captainGame && Array.isArray(captainGame.timers)) {
+        captainGame.timers.forEach(id => clearTimeout(id));
+        captainGame.timers = [];
+    }
+    const fx = $('captain-fx-layer');
+    if (fx) fx.innerHTML = '';
+}
+function addCaptainTimer(fn, ms) {
+    const id = setTimeout(() => {
+        captainGame.timers = captainGame.timers.filter(t => t !== id);
+        if (!captainGame.active) return;
+        fn();
+    }, ms);
+    captainGame.timers.push(id);
+    return id;
+}
+
+function captainRectCenter(el) {
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (!r || (!r.width && !r.height)) return null;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height };
+}
+function captainGetPlayerOrigin(playerIdx) {
+    const el = document.querySelector(`#captain-board [data-cap-player="${playerIdx}"]`);
+    return captainRectCenter(el) || { x: window.innerWidth / 2, y: 120, w: 96, h: 48 };
+}
+function captainGetHandCardOrigin(cardIdx) {
+    const el = document.querySelector(`#captain-board [data-cap-hand="${cardIdx}"]`);
+    return captainRectCenter(el) || captainGetPlayerOrigin(0);
+}
+
+function spawnCaptainFloatBadge(x, y, text, tone = '') {
+    const fx = $('captain-fx-layer');
+    if (!fx) return;
+    const el = document.createElement('div');
+    el.className = `cap-float-badge ${tone}`;
+    el.textContent = text;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.transform = 'translate(-50%, -50%) scale(0.7)';
+    fx.appendChild(el);
+    const anim = el.animate([
+        { opacity: 0, transform: 'translate(-50%, -30%) scale(0.65)' },
+        { opacity: 1, transform: 'translate(-50%, -85%) scale(1.08)', offset: 0.28 },
+        { opacity: 1, transform: 'translate(-50%, -125%) scale(1)', offset: 0.72 },
+        { opacity: 0, transform: 'translate(-50%, -170%) scale(0.92)' }
+    ], { duration: 1050, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+    anim.onfinish = () => el.remove();
+}
+
+function spawnCaptainRipple(x, y, color = '#f1c40f') {
+    const fx = $('captain-fx-layer');
+    if (!fx) return;
+    const el = document.createElement('div');
+    el.className = 'cap-ripple-ring';
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.borderColor = color;
+    el.style.boxShadow = `0 0 16px ${color}`;
+    fx.appendChild(el);
+    const anim = el.animate([
+        { opacity: 0.95, transform: 'translate(-50%, -50%) scale(0.45)' },
+        { opacity: 0, transform: 'translate(-50%, -50%) scale(1.95)' }
+    ], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+    anim.onfinish = () => el.remove();
+}
+
+function playCaptainFx(fxData) {
+    if (!fxData) return;
+    const fxLayer = $('captain-fx-layer');
+    if (!fxLayer) return;
+
+    if (fxData.type === 'bet') {
+        const from = fxData.from || captainGetPlayerOrigin(fxData.playerIdx);
+        const slotEl = document.querySelector(`#captain-board [data-cap-slot="${fxData.colorId}"]`);
+        const tokenRow = slotEl ? slotEl.querySelector('.captain-token-row') : null;
+        const to = captainRectCenter(tokenRow) || captainRectCenter(slotEl);
+        if (!to) return;
+
+        const tok = captainTokens[fxData.playerIdx];
+        const coin = document.createElement('div');
+        coin.className = `cap-fly-coin cap-coin ${tok.id}`;
+        coin.innerHTML = `${tok.icon} <span>+1</span>`;
+        coin.style.left = `${from.x}px`;
+        coin.style.top = `${from.y}px`;
+        fxLayer.appendChild(coin);
+
+        const midX = (from.x + to.x) / 2;
+        const midY = Math.min(from.y, to.y) - 42;
+        const anim = coin.animate([
+            { opacity: 0.9, transform: 'translate(-50%, -50%) scale(0.75) rotate(-14deg)' },
+            { opacity: 1, transform: `translate(${midX - from.x - 24}px, ${midY - from.y - 14}px) scale(1.18) rotate(8deg)`, offset: 0.5 },
+            { opacity: 1, transform: `translate(${to.x - from.x - 24}px, ${to.y - from.y - 14}px) scale(0.95) rotate(0deg)` }
+        ], { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+
+        anim.onfinish = () => {
+            coin.remove();
+            if (slotEl) {
+                slotEl.classList.remove('slot-impact');
+                void slotEl.offsetWidth;
+                slotEl.classList.add('slot-impact');
+                const badges = slotEl.querySelectorAll('.cap-coin');
+                badges.forEach(b => {
+                    if (b.classList.contains(tok.id)) {
+                        b.classList.remove('coin-pop');
+                        void b.offsetWidth;
+                        b.classList.add('coin-pop');
+                    }
+                });
+            }
+            spawnCaptainRipple(to.x, to.y, '#f1c40f');
+            spawnCaptainFloatBadge(to.x, to.y - 18, `${tok.icon} +1`, 'up');
+        };
+        return;
+    }
+
+    if (fxData.type === 'card_num' || fxData.type === 'skull' || fxData.type === 'mystery') {
+        const from = fxData.from || captainGetPlayerOrigin(fxData.playerIdx);
+        const slotEl = document.querySelector(`#captain-board [data-cap-slot="${fxData.colorId}"]`);
+        const badgeWrap = slotEl ? slotEl.querySelector('.captain-card') : null;
+        const to = captainRectCenter(badgeWrap) || captainRectCenter(slotEl);
+        if (!to) return;
+
+        const cardEl = document.createElement('div');
+        if (fxData.type === 'card_num') {
+            const c = captainColors.find(x => x.id === fxData.colorId);
+            cardEl.className = 'cap-fly-card';
+            cardEl.style.borderColor = c.color;
+            cardEl.innerHTML = `<div class="cap-card-top" style="background:${c.color};color:${c.text}">${c.suit} ${c.name}</div><div class="cap-card-val" style="color:${c.valColor}">${fxData.value}</div>`;
+        } else if (fxData.type === 'skull') {
+            cardEl.className = 'cap-fly-card special';
+            cardEl.innerHTML = `<div class="cap-card-top">CALAVERA</div><div class="cap-card-val">💀<div style="font-size:8px">VALOR 0</div></div>`;
+        } else {
+            cardEl.className = 'cap-fly-card special';
+            cardEl.innerHTML = `<div class="cap-card-top">MISTERIO</div><div class="cap-card-val">❓<div style="font-size:8px">AZAR 1-7</div></div>`;
+        }
+        cardEl.style.left = `${from.x}px`;
+        cardEl.style.top = `${from.y}px`;
+        fxLayer.appendChild(cardEl);
+
+        const midX = (from.x + to.x) / 2;
+        const midY = Math.min(from.y, to.y) - 56;
+        const rotStart = fxData.playerIdx === 0 ? -10 : 12;
+        const anim = cardEl.animate([
+            { opacity: 0.85, transform: `translate(-50%, -50%) scale(0.72) rotate(${rotStart}deg)` },
+            { opacity: 1, transform: `translate(${midX - from.x - 27}px, ${midY - from.y - 36}px) scale(1.2) rotate(${-rotStart * 0.5}deg)`, offset: 0.48 },
+            { opacity: 1, transform: `translate(${to.x - from.x - 27}px, ${to.y - from.y - 36}px) scale(0.95) rotate(0deg)` }
+        ], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+
+        anim.onfinish = () => {
+            cardEl.remove();
+            if (slotEl) {
+                slotEl.classList.remove('slot-impact', 'slot-shake');
+                void slotEl.offsetWidth;
+                slotEl.classList.add(fxData.type === 'skull' ? 'slot-shake' : 'slot-impact');
+            }
+            const newBadge = slotEl ? slotEl.querySelector('.captain-card-badge') : null;
+            if (newBadge) {
+                newBadge.classList.remove('card-flip-in', 'card-slam-in');
+                void newBadge.offsetWidth;
+                newBadge.classList.add(fxData.prevValue !== null ? 'card-slam-in' : 'card-flip-in');
+            }
+            if (fxData.type === 'card_num') {
+                const c = captainColors.find(x => x.id === fxData.colorId);
+                if (fxData.prevValue !== null) {
+                    const diff = fxData.value - fxData.prevValue;
+                    const tone = diff > 0 ? 'up' : (diff < 0 ? 'down' : '');
+                    const arrow = diff > 0 ? '▲' : (diff < 0 ? '▼' : '=');
+                    spawnCaptainRipple(to.x, to.y, diff > 0 ? '#2ecc71' : (diff < 0 ? '#e74c3c' : '#f1c40f'));
+                    spawnCaptainFloatBadge(to.x, to.y - 24, `${fxData.prevValue} → ${fxData.value} ${arrow}`, tone);
+                } else {
+                    spawnCaptainRipple(to.x, to.y, '#f1c40f');
+                    spawnCaptainFloatBadge(to.x, to.y - 24, `${c.suit} ${fxData.value}`, '');
+                }
+            } else if (fxData.type === 'skull') {
+                spawnCaptainRipple(to.x, to.y, '#e74c3c');
+                spawnCaptainFloatBadge(to.x, to.y - 24, fxData.prevValue !== null ? `💀 ${fxData.prevValue} → 0` : '💀 → 0', 'down');
+            } else if (fxData.type === 'mystery') {
+                spawnCaptainRipple(to.x, to.y, '#9b59b6');
+                spawnCaptainFloatBadge(to.x, to.y - 24, fxData.prevValue !== null ? `❓ ${fxData.prevValue} → ${fxData.value}` : `❓ → ${fxData.value}`, '');
+            }
+        };
+        return;
+    }
+
+    if (fxData.type === 'compass') {
+        const from = fxData.from || captainGetPlayerOrigin(fxData.playerIdx);
+        const gridEl = document.querySelector('#captain-board .captain-slots');
+        const center = captainRectCenter(gridEl) || { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+        const comp = document.createElement('div');
+        comp.className = 'cap-compass-spinner';
+        comp.textContent = '🧭';
+        comp.style.left = `${from.x}px`;
+        comp.style.top = `${from.y}px`;
+        fxLayer.appendChild(comp);
+
+        const anim = comp.animate([
+            { opacity: 0.9, transform: 'translate(-50%, -50%) scale(0.5) rotate(0deg)' },
+            { opacity: 1, transform: `translate(${center.x - from.x - 34}px, ${center.y - from.y - 34}px) scale(1.22) rotate(360deg)`, offset: 0.48 },
+            { opacity: 1, transform: `translate(${center.x - from.x - 34}px, ${center.y - from.y - 34}px) scale(1.08) rotate(680deg)`, offset: 0.8 },
+            { opacity: 0, transform: `translate(${center.x - from.x - 34}px, ${center.y - from.y - 34}px) scale(0.4) rotate(760deg)` }
+        ], { duration: 720, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+
+        anim.onfinish = () => comp.remove();
+
+        addCaptainTimer(() => {
+            document.querySelectorAll('#captain-board .captain-slot:not(.dead)').forEach((el, i) => {
+                el.classList.remove('slot-shuffle');
+                void el.offsetWidth;
+                el.style.animationDelay = `${i * 45}ms`;
+                el.classList.add('slot-shuffle');
+            });
+            spawnCaptainRipple(center.x, center.y, '#f1c40f');
+            spawnCaptainFloatBadge(center.x, center.y - 10, '🧭 ¡VALORES MEZCLADOS!', '');
+        }, 280);
+    }
+}
+
+function captainShuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function captainBuildDeck() {
+    const deck = [];
+    // 42 cartas numéricas: 1 al 7 por cada uno de los 6 colores
+    for (const c of captainColors) {
+        for (let value = 1; value <= 7; value++) {
+            deck.push({ kind: 'num', colorId: c.id, value });
+        }
+    }
+    // Comodines ajustados al estilo pirata (8 comodines -> 50 cartas en total):
+    // - 3x Carta Misteriosa (?) -> equivale a Interrogación (?)
+    // - 3x Calavera Maldita (0) -> equivale a Gorila (0)
+    // - 2x Brújula del Caos     -> equivale a Gibón Arcoíris
+    for (let i = 0; i < 3; i++) {
+        deck.push({ kind: 'special', special: 'mystery', icon: '❓', title: 'MISTERIO', desc: 'Número azar 1-7' });
+        deck.push({ kind: 'special', special: 'skull',   icon: '💀', title: 'CALAVERA', desc: 'Fija naipe en 0' });
+    }
+    for (let i = 0; i < 2; i++) {
+        deck.push({ kind: 'special', special: 'compass', icon: '🧭', title: 'BRÚJULA',  desc: 'Mezcla valores' });
+    }
+    return captainShuffle(deck);
+}
+
+function closeCaptainOverlay(keepMusic = false) {
+    const wasActive = captainGame.active;
+    clearCaptainTimers();
+    captainGame.active = false;
+    captainGame.busy = false;
+    const cs = $('captain-screen'); if (cs) cs.style.display = 'none';
+    const rm = $('captain-rules-modal'); if (rm) rm.style.display = 'none';
+    const sm = $('captain-surrender-modal'); if (sm) sm.style.display = 'none';
+    if (wasActive && !keepMusic && gameState !== STATE.MENU) playDayNightMusic();
+}
+
+function openCaptainGame() {
+    clearCaptainTimers();
+    ui.portScreen.classList.remove('visible');
+    $('captain-screen').style.display = 'flex';
+    playMusic('quillaBaja');
+    captainGame = {
+        active: true,
+        phase: 'betSelect',
+        turnStep: 'bet',
+        bet: null,
+        round: 1,
+        turn: 0,
+        initBetsDone: 0,
+        deck: [],
+        players: [],
+        colors: [],
+        selectedSpecialIdx: null,
+        elimCandidateId: null,
+        message: '',
+        winners: [],
+        winSummary: null,
+        timers: [],
+        busy: false
+    };
+    renderCaptainGame();
+}
+
+function startCaptainMatch(idx) {
+    const bets = getPortBets();
+    const b = bets[idx];
+    if (!b || !canAffordBet(b)) {
+        showMsg(b && b.type === 'rum' ? 'No tienes suficiente ron' : 'No tienes suficiente oro', '#e74c3c');
+        return;
+    }
+    if (b.type === 'rum') player.inventory.rum -= b.amount;
+    else player.inventory.gold -= b.amount;
+    saveGame(true);
+    sfx('coin');
+
+    const players = captainNames.map((name, i) => ({
+        name,
+        token: captainTokens[i],
+        bets: {},
+        hand: []
+    }));
+
+    // Preparación original: apuesta inicial de 1 moneda antes de repartir
+    captainGame = {
+        active: true,
+        phase: 'initBet',
+        turnStep: 'bet',
+        bet: b,
+        round: 1,
+        turn: 0,
+        initBetsDone: 0,
+        deck: captainBuildDeck(),
+        players,
+        colors: captainColors.map(c => ({ ...c, value: null, alive: true, bets: 0 })),
+        selectedSpecialIdx: null,
+        elimCandidateId: null,
+        message: 'Apuesta inicial (antes de repartir): coloca 1 moneda de Oro en el naipe de tu elección.',
+        winners: [],
+        winSummary: null,
+        timers: [],
+        busy: false
+    };
+    renderCaptainGame();
+}
+
+function openCaptainRules() { $('captain-rules-modal').style.display = 'block'; }
+function closeCaptainRules() { $('captain-rules-modal').style.display = 'none'; }
+function closeCaptainSurrender() { $('captain-surrender-modal').style.display = 'none'; }
+
+function surrenderCaptainGame() {
+    if (!captainGame.active || captainGame.phase === 'betSelect' || captainGame.phase === 'over') {
+        closeCaptainOverlay();
+        ui.portScreen.classList.add('visible');
+        renderPortMenu('tavern');
+        return;
+    }
+    $('captain-surrender-modal').style.display = 'block';
+}
+function confirmCaptainSurrender() {
+    closeCaptainOverlay();
+    ui.portScreen.classList.add('visible');
+    renderPortMenu('tavern', '🏳️ Abandonaste la mesa y perdiste la apuesta.', '#e74c3c');
+}
+
+function captainAlive() { return captainGame.colors.filter(c => c.alive); }
+function captainCurrent() { return captainGame.players[captainGame.turn]; }
+function captainAvailableColors() { return captainAlive().filter(c => c.bets < 4); }
+
+function captainPlaceToken(playerIdx, colorId) {
+    const c = captainGame.colors.find(x => x.id === colorId && x.alive && x.bets < 4);
+    if (!c) return false;
+    const p = captainGame.players[playerIdx];
+    p.bets[colorId] = (p.bets[colorId] || 0) + 1;
+    c.bets++;
+    sfx('coin');
+    return true;
+}
+
+// === PREPARACIÓN: APUESTA INICIAL (1 MONEDA POR JUGADOR ANTES DE REPARTIR) ===
+function captainInitialBetHuman(colorId) {
+    if (!captainGame.active || captainGame.phase !== 'initBet' || captainGame.turn !== 0 || captainGame.busy) return;
+    const fromRect = captainGetPlayerOrigin(0);
+    if (!captainPlaceToken(0, colorId)) return;
+    const c = captainGame.colors.find(x => x.id === colorId);
+    captainGame.initBetsDone++;
+    captainGame.message = `Apuesta inicial: pusiste 1 moneda de Oro en ${c.name}.`;
+    captainGame.busy = true;
+    captainGame.turn = 1;
+    renderCaptainGame({ type: 'bet', playerIdx: 0, colorId, from: fromRect });
+    addCaptainTimer(() => { captainGame.busy = false; captainStepInitialBotBet(); }, 620);
+}
+
+function captainStepInitialBotBet() {
+    if (!captainGame.active || captainGame.phase !== 'initBet') return;
+    if (captainGame.initBetsDone >= 3) {
+        captainDealInitialHands();
+        return;
+    }
+    const idx = captainGame.turn;
+    const p = captainGame.players[idx];
+    const fromRect = captainGetPlayerOrigin(idx);
+    const options = captainAvailableColors();
+    const chosen = options[Math.floor(Math.random() * options.length)];
+    let fx = null;
+    if (chosen && captainPlaceToken(idx, chosen.id)) {
+        captainGame.initBetsDone++;
+        captainGame.message = `Apuesta inicial: ${p.name} (${p.token.label}) apostó en ${chosen.name}.`;
+        fx = { type: 'bet', playerIdx: idx, colorId: chosen.id, from: fromRect };
+    }
+    renderCaptainGame(fx);
+    if (captainGame.initBetsDone >= 3) {
+        addCaptainTimer(captainDealInitialHands, 720);
+    } else {
+        captainGame.turn = (captainGame.turn + 1) % 3;
+        addCaptainTimer(captainStepInitialBotBet, 620);
+    }
+}
+
+function captainDealInitialHands() {
+    if (!captainGame.active) return;
+    // Repartir 5 cartas a cada uno de los 3 jugadores
+    for (let r = 0; r < 5; r++) {
+        for (let i = 0; i < 3; i++) {
+            if (captainGame.deck.length > 0) {
+                captainGame.players[i].hand.push(captainGame.deck.pop());
+            }
+        }
+    }
+    sfx('bump');
+    captainGame.phase = 'turn';
+    captainGame.round = 1;
+    captainGame.turn = 0;
+    captainGame.busy = false;
+    captainGame.message = 'Cartas repartidas (5 por jugador). ¡Comienza la Ronda 1!';
+    renderCaptainGame({ type: 'deal' });
+    addCaptainTimer(captainStartTurn, 650);
+}
+
+// === MECÁNICA DE CADA TURNO: (1) APOSTAR MONEDA -> (2) JUGAR CARTA -> (3) ROBAR CARTA ===
+function captainStartTurn() {
+    if (!captainGame.active || captainGame.phase !== 'turn') return;
+
+    // Verificar si la partida terminó por agotamiento total de mazo y manos jugables
+    const deckEmpty = captainGame.deck.length === 0;
+    const allHandsEmpty = captainGame.players.every(pl => pl.hand.length === 0);
+    const anyUsable = captainGame.players.some(pl => captainHasUsableCard(pl));
+    if (allHandsEmpty || (deckEmpty && !anyUsable)) {
+        captainFinishMatchByDeckEmpty();
+        return;
+    }
+
+    const p = captainCurrent();
+    const canBet = captainAvailableColors().length > 0;
+    captainGame.selectedSpecialIdx = null;
+
+    if (captainGame.turn === 0) {
+        captainGame.busy = false;
+        if (canBet) {
+            captainGame.turnStep = 'bet';
+            captainGame.message = `Ronda ${captainGame.round} · Paso 1/2: Apuesta 1 moneda de Oro en cualquier naipe activo.`;
+        } else {
+            captainGame.turnStep = 'play';
+            captainGame.message = `Todos los naipes están llenos (4/4). Paso 2/2: Juega 1 carta de tu mano.`;
+        }
+        renderCaptainGame();
+    } else {
+        captainGame.busy = true;
+        captainGame.turnStep = canBet ? 'bet' : 'play';
+        renderCaptainGame();
+        addCaptainTimer(() => captainBotExecuteTurn(captainGame.turn), 560);
+    }
+}
+
+// Paso 1 (Humano): Apostar 1 moneda
+function captainTurnBetHuman(colorId) {
+    if (!captainGame.active) return;
+    if (captainGame.phase === 'initBet') {
+        captainInitialBetHuman(colorId);
+        return;
+    }
+    if (captainGame.phase !== 'turn' || captainGame.turn !== 0 || captainGame.turnStep !== 'bet' || captainGame.busy) return;
+    const fromRect = captainGetPlayerOrigin(0);
+    if (!captainPlaceToken(0, colorId)) return;
+    const c = captainGame.colors.find(x => x.id === colorId);
+    captainGame.turnStep = 'play';
+    captainGame.message = `Apostaste 1 Oro en ${c.name}. Paso 2/2: Juega 1 carta de tu mano.`;
+    renderCaptainGame({ type: 'bet', playerIdx: 0, colorId, from: fromRect });
+}
+
+function captainHasUsableCard(p) {
+    const aliveIds = captainAlive().map(c => c.id);
+    return p.hand.some(card => card.kind === 'special' || aliveIds.includes(card.colorId));
+}
+
+function captainApplyCardToTable(p, cardIndex, targetColorId, fromRect) {
+    const card = p.hand[cardIndex];
+    if (!card) return null;
+    const alive = captainAlive();
+    const playerIdx = captainGame.players.indexOf(p);
+
+    if (card.kind === 'num') {
+        const color = alive.find(c => c.id === card.colorId);
+        if (!color) return null;
+        const prevValue = color.value;
+        color.value = card.value;
+        p.hand.splice(cardIndex, 1);
+        sfx('bump');
+        captainGame.message = prevValue !== null
+            ? `${p.name} sustituyó ${color.name} (${prevValue} → ${card.value}).`
+            : `${p.name} colocó ${color.name} · ${card.value}.`;
+        return {
+            type: 'card_num',
+            playerIdx,
+            colorId: color.id,
+            value: card.value,
+            prevValue,
+            from: fromRect || captainGetPlayerOrigin(playerIdx)
+        };
+    }
+
+    if (card.special === 'mystery') {
+        const color = alive.find(c => c.id === targetColorId);
+        if (!color) return null;
+        const prevValue = color.value;
+        const rolled = 1 + Math.floor(Math.random() * 7);
+        color.value = rolled;
+        p.hand.splice(cardIndex, 1);
+        sfx('coin');
+        captainGame.message = `❓ ${p.name} jugó Carta Misteriosa en ${color.name}${prevValue !== null ? ` (${prevValue} → ${rolled})` : ` y reveló ${rolled}`}!`;
+        return {
+            type: 'mystery',
+            playerIdx,
+            colorId: color.id,
+            value: rolled,
+            prevValue,
+            from: fromRect || captainGetPlayerOrigin(playerIdx)
+        };
+    }
+
+    if (card.special === 'skull') {
+        const color = alive.find(c => c.id === targetColorId);
+        if (!color) return null;
+        const prevValue = color.value;
+        color.value = 0;
+        p.hand.splice(cardIndex, 1);
+        sfx('hit');
+        captainGame.message = `💀 ${p.name} usó Calavera Maldita en ${color.name}${prevValue !== null ? ` (${prevValue} → 0)` : ' (valor 0)'}.`;
+        return {
+            type: 'skull',
+            playerIdx,
+            colorId: color.id,
+            prevValue,
+            from: fromRect || captainGetPlayerOrigin(playerIdx)
+        };
+    }
+
+    if (card.special === 'compass') {
+        const valued = alive.filter(c => c.value !== null);
+        if (valued.length >= 2) {
+            const vals = captainShuffle(valued.map(c => c.value));
+            valued.forEach((c, i) => { c.value = vals[i]; });
+        }
+        p.hand.splice(cardIndex, 1);
+        sfx('bump');
+        captainGame.message = `🧭 ${p.name} usó Brújula del Caos y mezcló los valores en mesa.`;
+        return {
+            type: 'compass',
+            playerIdx,
+            from: fromRect || captainGetPlayerOrigin(playerIdx)
+        };
+    }
+    return null;
+}
+
+// Paso 2 (Humano): Jugar carta de la mano
+function captainSelectHumanCard(index) {
+    if (!captainGame.active || captainGame.phase !== 'turn' || captainGame.turn !== 0 || captainGame.busy) return;
+    if (captainGame.turnStep !== 'play') {
+        captainGame.message = '⚠️ Primero cumple el Paso 1: apuesta 1 moneda de Oro en un naipe activo.';
+        renderCaptainGame();
+        return;
+    }
+
+    const p = captainGame.players[0];
+    const card = p.hand[index];
+    if (!card) return;
+
+    // Si el jugador no tiene ninguna carta jugable, permitir descartar una carta de color eliminado para poder robar
+    if (!captainHasUsableCard(p)) {
+        const deadColor = captainColors.find(x => x.id === card.colorId);
+        p.hand.splice(index, 1);
+        sfx('bump');
+        captainGame.message = `Descartaste ${deadColor ? deadColor.name : 'una carta muerta'} por no tener jugadas válidas.`;
+        captainCompleteTurnAfterCard(0, null);
+        return;
+    }
+
+    if (card.kind === 'special') {
+        if (card.special === 'compass') {
+            const fromRect = captainGetHandCardOrigin(index);
+            captainGame.selectedSpecialIdx = null;
+            const fx = captainApplyCardToTable(p, index, null, fromRect);
+            if (fx) captainCompleteTurnAfterCard(0, fx);
+            return;
+        }
+        // Carta Misteriosa (?) o Calavera Maldita (0): seleccionar para tocar naipe objetivo
+        captainGame.selectedSpecialIdx = (captainGame.selectedSpecialIdx === index) ? null : index;
+        captainGame.message = captainGame.selectedSpecialIdx !== null
+            ? `${card.icon} Toca un naipe activo de la mesa para aplicar ${card.title}.`
+            : 'Paso 2/2: Elige una carta de tu mano.';
+        renderCaptainGame();
+        return;
+    }
+
+    const fromRect = captainGetHandCardOrigin(index);
+    captainGame.selectedSpecialIdx = null;
+    const fx = captainApplyCardToTable(p, index, card.colorId, fromRect);
+    if (fx) captainCompleteTurnAfterCard(0, fx);
+}
+
+function captainTargetSlot(colorId) {
+    if (!captainGame.active || captainGame.phase !== 'turn' || captainGame.turn !== 0 || captainGame.busy) return;
+    if (captainGame.turnStep !== 'play' || captainGame.selectedSpecialIdx === null) return;
+    const idx = captainGame.selectedSpecialIdx;
+    const fromRect = captainGetHandCardOrigin(idx);
+    captainGame.selectedSpecialIdx = null;
+    const fx = captainApplyCardToTable(captainGame.players[0], idx, colorId, fromRect);
+    if (fx) captainCompleteTurnAfterCard(0, fx);
+}
+
+// IA de los rivales (Paso 1: apostar 1 moneda -> Paso 2: jugar 1 carta -> Paso 3: robar)
+function captainBotChooseBet(botIdx) {
+    const options = captainAvailableColors();
+    if (!options.length) return null;
+    const p = captainGame.players[botIdx];
+    const handStrength = {};
+    for (const card of p.hand) {
+        if (card.kind === 'num') {
+            handStrength[card.colorId] = (handStrength[card.colorId] || 0) + (card.value - 3.6);
+        }
+    }
+    let best = options[0], bestScore = -Infinity;
+    for (const c of options) {
+        const own = p.bets[c.id] || 0;
+        const rivals = c.bets - own;
+        const str = handStrength[c.id] || 0;
+        const tableFactor = c.value === null ? 0.35 : (c.value === 0 ? -3.5 : (c.value - 3.5) * 0.85);
+        const spreadFactor = own >= 2 ? -(own - 1) * 1.9 : (own === 1 ? -0.3 : 0.45);
+        const mixedBonus = (rivals >= 1 && c.bets <= 3) ? 0.7 : 0;
+        const score = str * 0.6 + tableFactor + spreadFactor + mixedBonus + Math.random() * 1.4;
+        if (score > bestScore) { bestScore = score; best = c; }
+    }
+    return best.id;
+}
+
+function captainBotChooseMove(botIdx) {
+    const p = captainGame.players[botIdx];
+    const alive = captainAlive();
+    const emptyCount = alive.filter(c => c.value === null).length;
+    let bestMove = null, bestScore = -Infinity;
+
+    p.hand.forEach((card, index) => {
+        if (card.kind === 'num') {
+            const c = alive.find(x => x.id === card.colorId);
+            if (!c) return;
+            const own = p.bets[c.id] || 0;
+            const rivals = c.bets - own;
+            const triggerBonus = (emptyCount === 1 && c.value === null && card.value <= 3 && rivals > own) ? 2.5 : 0;
+            const prevBonus = c.value !== null
+                ? ((own > rivals && card.value > c.value) ? 1.4 : (rivals > own && card.value < c.value) ? 1.4 : -0.4)
+                : 0.4;
+            const score = (own - rivals * 0.85) * (card.value - 3.8) + card.value * 0.4 + prevBonus + triggerBonus + Math.random() * 1.1;
+            if (score > bestScore) { bestScore = score; bestMove = { index, targetId: c.id }; }
+        } else if (card.special === 'skull') {
+            for (const c of alive) {
+                const own = p.bets[c.id] || 0;
+                const rivals = c.bets - own;
+                const triggerBonus = (emptyCount === 1 && c.value === null && rivals > own) ? 3.2 : 0;
+                const score = (rivals - own * 1.7) * 2.3 + (c.value !== null ? c.value * 0.45 : 0.6) + triggerBonus + Math.random();
+                if (score > bestScore) { bestScore = score; bestMove = { index, targetId: c.id }; }
+            }
+        } else if (card.special === 'mystery') {
+            for (const c of alive) {
+                const own = p.bets[c.id] || 0;
+                const rivals = c.bets - own;
+                const rescueBonus = (own > 0 && c.value !== null && c.value <= 2) ? (3 - c.value) * 2.1 : 0;
+                const score = (own - rivals * 0.7) * 0.9 + rescueBonus + (c.value === null ? 0.5 : 0) + Math.random();
+                if (score > bestScore) { bestScore = score; bestMove = { index, targetId: c.id }; }
+            }
+        } else if (card.special === 'compass') {
+            const valued = alive.filter(c => c.value !== null);
+            let dangerOwn = 0;
+            if (valued.length >= 2) {
+                const minV = Math.min(...valued.map(c => c.value));
+                valued.forEach(c => { if (c.value === minV) dangerOwn += (p.bets[c.id] || 0); });
+            }
+            const score = dangerOwn * 2.4 + 0.6 + Math.random() * 1.2;
+            if (score > bestScore) { bestScore = score; bestMove = { index, targetId: null }; }
+        }
+    });
+    return bestMove;
+}
+
+function captainBotExecuteTurn(botIdx) {
+    if (!captainGame.active || captainGame.phase !== 'turn' || captainGame.turn !== botIdx) return;
+    const p = captainGame.players[botIdx];
+    const fromRect = captainGetPlayerOrigin(botIdx);
+
+    // Paso 1: Apostar 1 moneda si hay espacio
+    const betColorId = captainBotChooseBet(botIdx);
+    let betFx = null;
+    if (betColorId && captainPlaceToken(botIdx, betColorId)) {
+        const c = captainGame.colors.find(x => x.id === betColorId);
+        captainGame.message = `${p.name} (${p.token.label}) apostó 1 moneda en ${c.name}.`;
+        betFx = { type: 'bet', playerIdx: botIdx, colorId: betColorId, from: fromRect };
+    } else {
+        captainGame.message = `${p.name} omite apuesta (naipes llenos) y prepara su carta...`;
+    }
+    captainGame.turnStep = 'play';
+    renderCaptainGame(betFx);
+
+    // Paso 2: Jugar 1 carta
+    addCaptainTimer(() => {
+        if (!captainGame.active || captainGame.phase !== 'turn') return;
+        const move = captainBotChooseMove(botIdx);
+        let cardFx = null;
+        if (move) {
+            cardFx = captainApplyCardToTable(p, move.index, move.targetId, fromRect);
+        } else if (p.hand.length > 0) {
+            p.hand.splice(0, 1);
+            captainGame.message = `${p.name} descartó una carta sin color activo.`;
+        }
+        captainCompleteTurnAfterCard(botIdx, cardFx);
+    }, 640);
+}
+
+// Paso 3: Robar carta + Comprobación inmediata de eliminación / empate
+function captainCompleteTurnAfterCard(playerIdx, cardFx) {
+    captainGame.busy = true;
+    const p = captainGame.players[playerIdx];
+
+    // Paso 3: Robar 1 carta del mazo para volver a tener 5 en mano
+    let drewCard = false;
+    if (captainGame.deck.length > 0 && p.hand.length < 5) {
+        p.hand.push(captainGame.deck.pop());
+        drewCard = true;
+    }
+    if (drewCard && playerIdx === 0) {
+        captainGame.message += ` (Robaste 1 carta · Mazo: ${captainGame.deck.length})`;
+    }
+
+    renderCaptainGame(cardFx);
+    const waitMs = cardFx ? (cardFx.type === 'compass' ? 980 : 840) : 520;
+
+    addCaptainTimer(() => {
+        if (!captainGame.active) return;
+        const alive = captainAlive();
+
+        // Regla exacta: Se evalúa la eliminación en el momento exacto en que TODOS los naipes vivos tienen carta asignada
+        if (alive.every(c => c.value !== null)) {
+            const minVal = Math.min(...alive.map(c => c.value));
+            const lowestTies = alive.filter(c => c.value === minVal);
+
+            if (lowestTies.length > 1) {
+                // Empate en el número más bajo: nadie es eliminado y la ronda continúa sin limpiar cartas
+                const tiedNames = lowestTies.map(c => c.name).join(' y ');
+                captainGame.turn = (playerIdx + 1) % 3;
+                captainGame.message = `⚖️ ¡Empate en ${minVal} (${tiedNames})! Nadie cae; sigue la ronda para romper el empate.`;
+                captainStartTurn();
+                return;
+            }
+
+            // Hay un único naipe con el número más bajo -> Eliminación
+            const loser = lowestTies[0];
+            captainGame.phase = 'roundEnd';
+            captainGame.elimCandidateId = loser.id;
+            captainGame.turn = (playerIdx + 1) % 3; // el turno siguiente al que provocó la eliminación abrirá la nueva ronda
+            captainGame.message = `⚠️ ¡Todos tienen carta! ${loser.name} (${loser.value}) es el más bajo y queda eliminado...`;
+            renderCaptainGame();
+            addCaptainTimer(captainResolveElimination, 1700);
+            return;
+        }
+
+        // Aún quedan naipes vivos sin carta: pasa el turno al siguiente jugador
+        captainGame.turn = (playerIdx + 1) % 3;
+        captainStartTurn();
+    }, waitMs);
+}
+
+function captainResolveElimination() {
+    if (!captainGame.active || captainGame.phase !== 'roundEnd') return;
+    const target = captainGame.colors.find(c => c.id === captainGame.elimCandidateId);
+    if (target) {
+        const slotEl = document.querySelector(`#captain-board [data-cap-slot="${target.id}"]`);
+        const to = captainRectCenter(slotEl);
+        if (slotEl) {
+            slotEl.classList.remove('elim-warn');
+            slotEl.classList.add('slot-eliminating');
+        }
+        if (to) {
+            spawnCaptainRipple(to.x, to.y, '#e74c3c');
+            spawnCaptainFloatBadge(to.x, to.y - 16, `💥 ${target.name} ELIMINADO`, 'down');
+        }
+        target.alive = false;
+        sfx('hit');
+        captainGame.message = `💥 ${target.name} quedó eliminado junto con sus monedas.`;
+    }
+    captainGame.elimCandidateId = null;
+
+    addCaptainTimer(() => {
+        if (!captainGame.active) return;
+        // Condición de victoria: solo quedan 3 naipes en pie
+        if (captainAlive().length <= 3) {
+            captainConcludeMatch();
+            return;
+        }
+
+        // Reinicio de ronda: se limpian todas las cartas de la mesa, las monedas supervivientes se mantienen
+        captainGame.round++;
+        captainGame.colors.forEach(c => { if (c.alive) c.value = null; });
+        captainGame.phase = 'turn';
+        captainGame.message = `🔄 Ronda ${captainGame.round}: cartas limpiadas, monedas supervivientes intactas.`;
+        renderCaptainGame({ type: 'round_wave' });
+        addCaptainTimer(captainStartTurn, 680);
+    }, 640);
+}
+
+function captainFinishMatchByDeckEmpty() {
+    const survivorIds = captainAlive().map(c => c.id);
+    const scores = captainGame.players.map(p => survivorIds.reduce((sum, id) => sum + (p.bets[id] || 0), 0));
+    const best = Math.max(...scores);
+    captainGame.winners = captainGame.players.filter((_, i) => scores[i] === best).map(p => p.name);
+    captainPayoutAndEnd(scores, true);
+}
+
+function captainConcludeMatch() {
+    const survivorIds = captainAlive().map(c => c.id);
+    const scores = captainGame.players.map(p => survivorIds.reduce((sum, id) => sum + (p.bets[id] || 0), 0));
+    const best = Math.max(...scores);
+    captainGame.winners = captainGame.players.filter((_, i) => scores[i] === best).map(p => p.name);
+    captainPayoutAndEnd(scores, false);
+}
+
+function captainPayoutAndEnd(scores, deckEmpty) {
+    captainGame.phase = 'over';
+    captainGame.busy = false;
+    const b = captainGame.bet;
+    const humanWon = captainGame.winners.includes('TÚ');
+    const soloWin = humanWon && captainGame.winners.length === 1;
+    let prize = 0;
+    let rumorGot = null;
+
+    if (humanWon && b) {
+        prize = soloWin ? b.amount * 3 : Math.max(b.amount, Math.floor((b.amount * 3) / captainGame.winners.length));
+        if (b.type === 'rum') player.inventory.rum += prize;
+        else player.inventory.gold += prize;
+        sfx('coin');
+        if (soloWin && Math.random() < 0.45) rumorGot = grantFreeDiceRumor();
+    } else {
+        sfx('sink');
+    }
+    saveGame(true);
+
+    captainGame.winSummary = {
+        humanWon,
+        soloWin,
+        prize,
+        lost: b ? b.amount : 0,
+        type: b ? b.type : 'gold',
+        scores,
+        deckEmpty,
+        rumor: rumorGot
+    };
+    renderCaptainGame();
+}
+
+function renderCaptainGame(fxData = null) {
+    const hud = $('captain-hud');
+    const b = $('captain-board');
+    if (!b) return;
+
+    if (hud) {
+        const potTxt = captainGame.bet
+            ? ` &nbsp;|&nbsp; 🏆 Premio: ${captainGame.bet.amount * 3} ${captainGame.bet.type === 'rum' ? uiIcon('ron.png', '🍾') : 'G'}`
+            : '';
+        const deckTxt = captainGame.phase !== 'betSelect' ? ` &nbsp;|&nbsp; 🂠 Mazo: ${captainGame.deck.length}` : '';
+        hud.innerHTML = `<span>${uiIcon('oro.png', '💰')} ${player.inventory.gold}</span><span>${uiIcon('ron.png', '🍾')} ${player.inventory.rum}</span><span style="color:#f1c40f">${potTxt}</span><span style="color:#aed6f1">${deckTxt}</span>`;
+    }
+
+    if (captainGame.phase === 'betSelect') {
+        const bets = getPortBets();
+        const isPoor = currentPort && currentPort.name === 'Desesperanza';
+        const btns = bets.map((item, i) => {
+            const ok = canAffordBet(item);
+            return `<button class="bet-btn${ok ? '' : ' disabled'}" onclick="startCaptainMatch(${i})">${item.label}</button>`;
+        }).join('');
+        b.innerHTML = `
+            <div style="margin:auto;text-align:center;width:100%">
+                <h2 style="font-size:22px;margin-bottom:6px">🃏 LA QUILLA BAJA — MESA DE 3</h2>
+                <div style="color:#f8c471;font-size:13px;margin-bottom:8px">
+                    🪙 Oro (Tú) · 🥈 Plata (Barbanegra) · 🥉 Bronce (La Viuda)
+                </div>
+                <div style="color:#ecf0f1;font-size:13px;margin-bottom:10px">
+                    ${isPoor ? '"Aquí jugamos por unas monedas o un trago de ron. El ganador se lleva el triple."' : '"Apuesta tu oro en la mesa. Si tus monedas sobreviven en los últimos 3 naipes, ganas el triple."'}
+                </div>
+                <div class="bet-grid">${btns}</div>
+                <button class="btn-ui" style="padding:10px 24px;font-size:15px;margin-top:12px" onclick="surrenderCaptainGame()">🔙 Volver a la taberna</button>
+            </div>`;
+        return;
+    }
+
+    const alive = captainAlive();
+    const isDeal = fxData && fxData.type === 'deal';
+    const isRoundWave = fxData && fxData.type === 'round_wave';
+
+    const playersHTML = captainGame.players.map((p, i) => {
+        const activeChips = alive.reduce((sum, c) => sum + (p.bets[c.id] || 0), 0);
+        const isTurn = captainGame.turn === i && (captainGame.phase === 'initBet' || captainGame.phase === 'turn');
+        const subTxt = captainGame.phase === 'initBet'
+            ? (Object.keys(p.bets).length ? 'Apuesta lista' : 'Sin apostar')
+            : `${p.hand.length} cartas`;
+        return `<div class="captain-player ${isTurn ? 'active' : ''}" data-cap-player="${i}">
+            <span class="cap-coin ${p.token.id}">${p.token.icon} ${p.token.label}</span><br>
+            <b>${p.name}</b> · ${activeChips} en pie<br>
+            <small style="color:#bdc3c7">${subTxt}</small>
+        </div>`;
+    }).join('');
+
+    const myBetStep = (captainGame.phase === 'initBet' || (captainGame.phase === 'turn' && captainGame.turnStep === 'bet')) && captainGame.turn === 0 && !captainGame.busy;
+    const selectingTarget = captainGame.phase === 'turn' && captainGame.turn === 0 && captainGame.turnStep === 'play' && !captainGame.busy && captainGame.selectedSpecialIdx !== null;
+
+    const slotsHTML = captainGame.colors.map((c, idx) => {
+        const stacks = captainGame.players.map((p) => {
+            const cnt = p.bets[c.id] || 0;
+            return cnt ? `<span class="cap-coin ${p.token.id}">${p.token.icon}×${cnt}</span>` : '';
+        }).filter(Boolean).join('');
+        const isBettable = myBetStep && c.alive && c.bets < 4;
+        const isTargetable = selectingTarget && c.alive;
+        const isElimWarn = captainGame.phase === 'roundEnd' && captainGame.elimCandidateId === c.id;
+        const valDisplay = !c.alive ? '✕' : (c.value === null ? '—' : c.value);
+        const hasVal = c.alive && c.value !== null;
+
+        let ghostHTML = '';
+        if (fxData && fxData.colorId === c.id && fxData.prevValue !== null && fxData.prevValue !== undefined) {
+            ghostHTML = `<span class="captain-card-ghost">${fxData.prevValue}</span>`;
+        }
+
+        const slotClick = isTargetable
+            ? `onclick="captainTargetSlot('${c.id}')"`
+            : (isBettable ? `onclick="captainTurnBetHuman('${c.id}')"` : '');
+        const extraAnimCls = isDeal ? 'deal-in' : (isRoundWave && c.alive ? 'round-wave' : '');
+        const delayStyle = (isDeal || isRoundWave) ? `style="animation-delay:${idx * 55}ms"` : '';
+
+        return `<div class="captain-slot ${c.alive ? '' : 'dead'} ${isTargetable ? 'targetable' : ''} ${isBettable ? 'bettable' : ''} ${isElimWarn ? 'elim-warn' : ''} ${extraAnimCls}" data-cap-slot="${c.id}" ${delayStyle} ${slotClick}>
+            <div class="captain-slot-head" style="background:${c.color};color:${c.text}">
+                <span>${c.suit} ${c.name}</span>
+                <span>${c.bets}/4</span>
+            </div>
+            <div class="captain-card">${ghostHTML}<span class="captain-card-badge ${hasVal ? 'has-val' : ''}">${valDisplay}</span></div>
+            <div class="captain-token-row">${stacks || '<span style="font-size:10px;color:#95a5a6">Sin monedas</span>'}</div>
+        </div>`;
+    }).join('');
+
+    let controlsHTML = '';
+    if (captainGame.phase === 'initBet') {
+        const myTurn = captainGame.turn === 0 && !captainGame.busy;
+        controlsHTML = `
+            <div style="text-align:center;color:#f8c471;font-size:12px;margin-top:4px">
+                Apuesta inicial (${captainGame.initBetsDone}/3): elige 1 naipe para poner tu primera moneda de Oro
+            </div>
+            <div class="captain-hand">
+                ${captainAvailableColors().map(c =>
+                    `<button class="captain-color-btn" ${myTurn ? '' : 'disabled'} style="background:${c.color};color:${c.text}" onclick="captainTurnBetHuman('${c.id}')">${c.suit} ${c.name} (${c.bets}/4)</button>`
+                ).join('')}
+            </div>`;
+    } else if (captainGame.phase === 'turn') {
+        const myTurn = captainGame.turn === 0 && !captainGame.busy;
+        const myPlayStep = myTurn && captainGame.turnStep === 'play';
+        const humanHasUsable = captainHasUsableCard(captainGame.players[0]);
+
+        const betBarHTML = (myTurn && captainGame.turnStep === 'bet')
+            ? `<div style="display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:5px auto">
+                ${captainAvailableColors().map(c =>
+                    `<button class="captain-color-btn" style="padding:5px 8px;min-width:74px;font-size:11px;background:${c.color};color:${c.text}" onclick="captainTurnBetHuman('${c.id}')">+🪙 ${c.name}</button>`
+                ).join('')}
+               </div>`
+            : '';
+
+        const cardsHTML = captainGame.players[0].hand.map((card, i) => {
+            const handDealCls = isDeal ? 'deal-hand' : '';
+            const handDelay = isDeal ? `animation-delay:${180 + i * 32}ms;` : '';
+            if (card.kind === 'special') {
+                const isSel = captainGame.selectedSpecialIdx === i;
+                return `<button class="captain-playing-card special ${isSel ? 'selected' : ''} ${handDealCls}" data-cap-hand="${i}" style="${handDelay}" ${myPlayStep ? '' : 'disabled'} onclick="captainSelectHumanCard(${i})">
+                    <div class="cap-card-top">${card.title}</div>
+                    <div class="cap-card-val">${card.icon}<div style="font-size:9px;font-weight:bold">${card.desc}</div></div>
+                </button>`;
+            }
+            const color = captainColors.find(x => x.id === card.colorId);
+            const colorAlive = !!captainGame.colors.find(x => x.id === card.colorId && x.alive);
+            const usable = myPlayStep && (colorAlive || !humanHasUsable);
+            return `<button class="captain-playing-card ${handDealCls}" data-cap-hand="${i}" ${usable ? '' : 'disabled'} style="border-color:${color.color};${handDelay}" onclick="captainSelectHumanCard(${i})">
+                <div class="cap-card-top" style="background:${color.color};color:${color.text}">${color.suit} ${color.name}</div>
+                <div class="cap-card-val" style="color:${color.valColor}">${card.value}</div>
+            </button>`;
+        }).join('');
+
+        const stepHint = myTurn
+            ? (captainGame.turnStep === 'bet' ? 'Paso 1/2: Coloca 1 moneda de Oro' : (humanHasUsable ? 'Paso 2/2: Juega 1 carta (luego robas automáticamente)' : 'Sin colores vivos: descarta 1 carta para robar'))
+            : `Jugando ${captainCurrent().name}...`;
+
+        controlsHTML = `
+            <div style="font-size:12px;color:#f8c471;text-align:center;margin-top:4px">
+                Ronda ${captainGame.round} · ${stepHint}
+            </div>
+            ${betBarHTML}
+            <div class="captain-hand">${cardsHTML || '<span style="color:#f8c471">Sin cartas en mano.</span>'}</div>`;
+    } else if (captainGame.phase === 'roundEnd') {
+        controlsHTML = `
+            <div style="text-align:center;margin-top:8px">
+                <div style="color:#e74c3c;font-weight:bold;font-size:13px">⏳ Resolviendo eliminación de la ronda...</div>
+            </div>`;
+    } else if (captainGame.phase === 'over' && captainGame.winSummary) {
+        const s = captainGame.winSummary;
+        const unit = s.type === 'rum' ? `${uiIcon('ron.png', '🍾')} de Ron` : `${uiIcon('oro.png', '💰')} de Oro`;
+        const titleTxt = s.soloWin ? '🏆 ¡GANASTE LA PARTIDA!' : (s.humanWon ? '🤝 ¡EMPATE EN PRIMER LUGAR!' : `💀 GANA ${captainGame.winners.join(' Y ').toUpperCase()}`);
+        const titleCol = s.humanWon ? '#2ecc71' : '#e74c3c';
+        let rumorBlock = '';
+        if (s.rumor) {
+            rumorBlock = `<div style="background:rgba(0,0,0,.6);border:2px solid #f1c40f;border-radius:8px;padding:8px;margin:8px auto;max-width:480px;font-size:12px;color:#f9e79f">
+                👂 <b>¡Un pirata soltó un rumor en la mesa!</b><br><i>"${s.rumor.text}"</i>
+                ${s.rumor.marked ? '<br><span style="color:#2ecc71;font-weight:bold">📍 ¡Marcado con una X en tu minimapa!</span>' : ''}
+            </div>`;
+        }
+        const ranking = captainGame.players.map((p, i) => `${p.token.icon} ${p.name}: <b>${s.scores[i]}</b>`).join(' &nbsp;|&nbsp; ');
+        controlsHTML = `
+            <div style="text-align:center;margin-top:4px">
+                <h2 style="color:${titleCol};font-size:22px;margin:4px 0">${titleTxt}</h2>
+                <div style="font-size:15px;color:#f1c40f;margin:4px 0">
+                    ${s.humanWon ? `Recibes <b>${s.prize} ${unit}</b>` : `Perdiste <b>${s.lost} ${unit}</b>`}
+                </div>
+                <div style="font-size:12px;color:#ecf0f1;margin:4px 0">Monedas supervivientes: ${ranking}</div>
+                ${rumorBlock}
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+                    <button class="btn-ui" style="padding:9px 20px;font-size:14px;margin-top:0;background:#27ae60" onclick="openCaptainGame()">🔄 Apostar de nuevo</button>
+                    <button class="btn-ui" style="padding:9px 20px;font-size:14px;margin-top:0" onclick="surrenderCaptainGame()">🍺 Volver a la taberna</button>
+                </div>
+            </div>`;
+    }
+
+    const bannerTxt = captainGame.phase === 'over'
+        ? 'Partida finalizada'
+        : captainGame.phase === 'roundEnd'
+            ? `Cierre de Ronda ${captainGame.round}`
+            : captainGame.phase === 'initBet'
+                ? `Apuesta inicial (${captainGame.turn === 0 ? 'Tu turno' : captainCurrent().name})`
+                : (captainGame.turn === 0 ? `Tu turno · ${captainGame.turnStep === 'bet' ? 'Paso 1: Apuesta' : 'Paso 2: Carta'}` : `Turno de ${captainCurrent().name}`);
+
+    const valuedCount = alive.filter(c => c.value !== null).length;
+    b.innerHTML = `
+        <div style="text-align:center">
+            <h2 style="font-size:20px;color:#f1c40f;margin:2px">🃏 LA QUILLA BAJA</h2>
+            <div class="card-table-head">Ronda ${captainGame.round} · ${alive.length} naipes activos · Con carta: ${valuedCount}/${alive.length}</div>
+            <div class="captain-players">${playersHTML}</div>
+            <div class="captain-slots">${slotsHTML}</div>
+            <div class="dice-center-box">
+                <div class="dice-bid-banner">${bannerTxt}</div>
+                <div class="dice-pirate-say">${captainGame.message}</div>
+            </div>
+            ${controlsHTML}
+        </div>`;
+
+    if (fxData) {
+        requestAnimationFrame(() => playCaptainFx(fxData));
+    }
+}
 // === BUCLE: 60 actualizaciones por segundo en cualquier pantalla ===
 let lastT = 0, acc = 0;
 function loop(t) {
