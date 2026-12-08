@@ -617,6 +617,8 @@ const SHIP_SKINS = [
     for (let i = 0; i < 8; i++) {
         imgs['skin_abismo_f' + i] = 'images/skins/barco-navio-abismo-' + i + '.png';
     }
+    // Azote del Kraken: hoja de sprites con la animacion fluida (14 cuadros, ping-pong)
+    imgs['skin_kraken_sheet'] = 'images/skins/barco-azote-kraken-sheet.png';
     const getOpaqueBBox = im => {
         try {
             const c = document.createElement('canvas');
@@ -777,8 +779,8 @@ const PORT_SPR = { home: 'portHome', small: 'portSmall', med: 'portMed', big: 'p
 // Animacion por cuadros: el canvas no anima los GIF por si solo, asi que los
 // sprites animados son tiras de 8 cuadros y el juego dibuja el cuadro que toca.
 // gameTime avanza 3.0 por segundo: 0.36 = ~120 ms por cuadro (puertos), 0.3 = ~100 ms (gaviota).
-const ANIM_FRAMES = { portHome: 8, portSmall: 8, portMed: 8, portBig: 8, gull: 8 };
-const ANIM_STEP = { portHome: 0.36, portSmall: 0.36, portMed: 0.36, portBig: 0.36, gull: 0.3 };
+const ANIM_FRAMES = { portHome: 8, portSmall: 8, portMed: 8, portBig: 8, gull: 8, skin_kraken_sheet: 14 };
+const ANIM_STEP = { portHome: 0.36, portSmall: 0.36, portMed: 0.36, portBig: 0.36, gull: 0.3, skin_kraken_sheet: 0.25 };
 
 let enemies = [], rocks = [], islands = [], projectiles = [], wakeParticles = [], explosions = [], wrecks = [], roamingSinkingShips = [];
 let skirmishCD = 12000; // frames hasta buscar la proxima batalla entre barcos
@@ -2181,6 +2183,7 @@ function getPlayerSpriteKey() {
     const s = SHIP_SKINS.find(x => x.id === player.equippedSkin);
     if (!s) return 'player';
     // Barco animado cuadro por cuadro (como las gaviotas)
+    if (s.id === 'kraken') return 'skin_kraken_sheet';   // Azote: hoja de sprites, tentaculos con vida
     if (s.id === 'abismo') return 'skin_abismo_f' + (Math.floor(gameTime / 0.6) % 8);   // neblina de arriba para abajo
     return s.sprite;
 }
