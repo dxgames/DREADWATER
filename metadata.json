@@ -1,0 +1,6 @@
+{
+  "name": "Dreadwater",
+  "description": "Fullscreen landscape web browser dedicated exclusively to the Dreadwater web game with vibration support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
