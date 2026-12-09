@@ -1,9 +1,11 @@
 package com.example.ui
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.browser.GameUrlPolicy
 import com.example.browser.IndexUpdateChecker
+import com.example.notifications.UpdatePreferences
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +29,7 @@ data class DreadwaterUiState(
     val webViewGeneration: Int = 0,
 )
 
-class DreadwaterViewModel : ViewModel() {
+class DreadwaterViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _uiState = MutableStateFlow(DreadwaterUiState())
     val uiState: StateFlow<DreadwaterUiState> = _uiState.asStateFlow()
@@ -35,7 +37,8 @@ class DreadwaterViewModel : ViewModel() {
     private var blockedNoticeJob: Job? = null
     private var updateNoticeJob: Job? = null
     private var updateCheckJob: Job? = null
-    private var knownIndexSignature: String? = null
+    private var knownIndexSignature: String? =
+        UpdatePreferences.getLastKnownSignature(application)
     private var hasEnteredBackground = false
     private var consecutiveCrashCount = 0
 
@@ -48,6 +51,7 @@ class DreadwaterViewModel : ViewModel() {
             val signature = IndexUpdateChecker.fetchIndexSignature(GameUrlPolicy.TARGET_URL)
             if (signature != null) {
                 knownIndexSignature = signature
+                UpdatePreferences.setLastKnownSignature(getApplication(), signature)
             }
         }
     }
@@ -62,6 +66,10 @@ class DreadwaterViewModel : ViewModel() {
         checkForIndexUpdates()
     }
 
+    fun forceUpdateCheckFromNotification() {
+        checkForIndexUpdates()
+    }
+
     private fun checkForIndexUpdates() {
         if (updateCheckJob?.isActive == true) return
         updateCheckJob = viewModelScope.launch {
@@ -73,6 +81,7 @@ class DreadwaterViewModel : ViewModel() {
                 val previous = knownIndexSignature
                 if (previous == null || previous != latestSignature || _uiState.value.hasError) {
                     knownIndexSignature = latestSignature
+                    UpdatePreferences.setLastKnownSignature(getApplication(), latestSignature)
                     showUpdateNotice()
                     _uiState.update {
                         it.copy(

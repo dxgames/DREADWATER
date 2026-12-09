@@ -1,5 +1,6 @@
 package com.example.ui
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
@@ -17,6 +18,8 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -52,12 +55,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.browser.GameUrlPolicy
 import com.example.haptics.DreadwaterHapticsBridge
 import com.example.haptics.HapticController
+import com.example.notifications.NotificationHelper
+import com.example.notifications.UpdateCheckScheduler
 import com.example.ui.theme.AbyssBlack
 import java.util.concurrent.atomic.AtomicBoolean
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun DreadwaterScreen(
+    notificationUpdateTrigger: Int = 0,
     onReapplyFullscreen: () -> Unit,
     onExitApp: () -> Unit,
     viewModel: DreadwaterViewModel = viewModel(),
@@ -67,6 +73,29 @@ fun DreadwaterScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     val hapticController = remember(context) { HapticController(context) }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            UpdateCheckScheduler.subscribeToFcmUpdatesIfConfigured(context)
+        }
+        onReapplyFullscreen()
+    }
+
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !NotificationHelper.hasNotificationPermission(context)
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    LaunchedEffect(notificationUpdateTrigger) {
+        if (notificationUpdateTrigger > 0) {
+            viewModel.forceUpdateCheckFromNotification()
+        }
+    }
 
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var customViewContainer by remember { mutableStateOf<FrameLayout?>(null) }
