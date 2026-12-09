@@ -1,5 +1,6 @@
 package com.example
 
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
@@ -7,13 +8,18 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.example.notifications.NotificationHelper
+import com.example.notifications.UpdateCheckScheduler
 import com.example.ui.DreadwaterScreen
 import com.example.ui.theme.DreadwaterTheme
 
 class MainActivity : ComponentActivity() {
+
+    private val notificationUpdateTrigger = mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,13 +28,26 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         applyImmersiveFullscreen()
 
+        NotificationHelper.ensureChannel(this)
+        UpdateCheckScheduler.schedulePeriodicUpdateCheck(this)
+        UpdateCheckScheduler.subscribeToFcmUpdatesIfConfigured(this)
+
         setContent {
             DreadwaterTheme {
                 DreadwaterScreen(
+                    notificationUpdateTrigger = notificationUpdateTrigger.intValue,
                     onReapplyFullscreen = { applyImmersiveFullscreen() },
                     onExitApp = { finish() },
                 )
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(NotificationHelper.EXTRA_FORCE_UPDATE_CHECK, false)) {
+            notificationUpdateTrigger.intValue += 1
         }
     }
 
