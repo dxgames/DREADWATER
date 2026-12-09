@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "650898940002",
+    "project_id": "dreadwater-b22e4",
+    "storage_bucket": "dreadwater-b22e4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:650898940002:android:fa04d0a233d2f1472f313b",
+        "android_client_info": {
+          "package_name": "com.dxgames.dreadwater"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1qhsZyjiYiXIcxstxXQBdw7SR_3YeRDU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
