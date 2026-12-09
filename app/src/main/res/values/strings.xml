@@ -22,4 +22,8 @@
     <string name="cd_abyss_background">Fondo oceánico oscuro de Dreadwater</string>
     <string name="cd_game_menu_button">Abrir menú rápido de Dreadwater</string>
     <string name="cd_retry_icon">Icono de reconexión</string>
+    <string name="notification_channel_name">Actualizaciones de Dreadwater</string>
+    <string name="notification_channel_description">Avisos cuando hay una nueva versión del juego disponible.</string>
+    <string name="notification_update_title">¡Nueva actualización disponible!</string>
+    <string name="notification_update_body">Toca para actualizar</string>
 </resources>
