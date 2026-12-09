@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dreadwater</string>
+    <string name="loading_title">DREADWATER</string>
+    <string name="loading_subtitle">Cargando experiencia en pantalla completa…</string>
+    <string name="loading_progress_format">Conectando… %1$d%%</string>
+    <string name="error_title">Conexión interrumpida</string>
+    <string name="error_subtitle">No se pudo cargar Dreadwater. Verifica tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="error_retry_button">Reintentar</string>
+    <string name="blocked_navigation_notice">Navegación bloqueada: esta aplicación ejecuta exclusivamente Dreadwater.</string>
+    <string name="checking_updates_notice">Comprobando actualizaciones desde el index…</string>
+    <string name="updating_game_notice">Actualización detectada. Cargando última versión…</string>
+    <string name="menu_title">DREADWATER</string>
+    <string name="menu_subtitle">Modo horizontal • Pantalla completa • Vibración activa</string>
+    <string name="menu_resume">Reanudar</string>
+    <string name="menu_reload">Recargar juego</string>
+    <string name="menu_test_vibrate">Probar vibración</string>
+    <string name="menu_exit">Salir</string>
+    <string name="badge_fullscreen">Pantalla completa</string>
+    <string name="badge_landscape">Horizontal bloqueado</string>
+    <string name="badge_haptics">Vibración habilitada</string>
+    <string name="cd_abyss_background">Fondo oceánico oscuro de Dreadwater</string>
+    <string name="cd_game_menu_button">Abrir menú rápido de Dreadwater</string>
+    <string name="cd_retry_icon">Icono de reconexión</string>
+</resources>
